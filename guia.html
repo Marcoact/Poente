@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poente — Guia Digital da Casa</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=20261229b">
+  <link rel="stylesheet" href="css/styles.css?v=20261229b">
+  <link rel="stylesheet" href="css/responsive.css?v=20261229b">
+  <link rel="stylesheet" href="css/app-panels.css?v=20261229b">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="js/supabase-config.js?v=20261229b"></script>
+  <script defer src="js/guia.js?v=20261229b"></script>
+</head>
+<body class="panel-body">
+  <header class="panel-header">
+    <div class="container panel-header-inner">
+      <a href="reservar.html" class="brand" aria-label="Poente — Reservar Estadia">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#163A4A"/>
+          <path d="M18 37a14 14 0 0 1 28 0z" fill="#D48A45"/>
+          <path d="M12 41.5c5-2.6 10-2.6 15 0s10 2.6 15 0 7-2 10-1" fill="none" stroke="#FAF8F4" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M16 48.5c4.2-2.1 8.4-2.1 12.6 0s8.4 2.1 12.6 0 4.4-1.2 6.8-.5" fill="none" stroke="#FAF8F4" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Poente</span>
+          <span class="brand-sub" id="g-brand-sub">Guia da Casa</span>
+        </span>
+      </a>
+
+      <div class="panel-header-right">
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn is-active" data-glang="pt" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-glang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Code Entry Gate (shown when URL has no valid access code) -->
+  <main id="guide-gate-view" class="auth-wrap">
+    <div class="auth-card">
+      <span class="badge">Bem-vindo à sua estadia</span>
+      <h1 id="gate-title">Guia Digital da Casa</h1>
+      <p id="gate-sub">Digitalize o QR Code na moldura da sala ou introduza o código de acesso que recebeu no check-in.</p>
+      <div id="guide-gate-alert" class="auth-alert is-error" hidden></div>
+      <form id="guide-code-form" class="stack-form">
+        <div class="form-field">
+          <label for="gate-code" id="gate-code-label">Código do Guia</label>
+          <input id="gate-code" type="text" required minlength="6" maxlength="24" autocomplete="off" placeholder="Ex.: PINHAL26" style="text-transform:uppercase;letter-spacing:0.08em;font-weight:700">
+        </div>
+        <button type="submit" id="gate-submit-btn" class="btn btn-sun btn-lg btn-block">Abrir Guia da Casa</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Unlocked Guest Welcome Book -->
+  <main id="guide-content-view" class="app-main is-hidden">
+    <div class="container guide-container">
+      <!-- Villa Hero Card -->
+      <section class="guide-hero">
+        <div class="guide-hero-media">
+          <img id="g-img" src="assets/images/villa-aroeira.svg" alt="">
+        </div>
+        <div class="guide-hero-body">
+          <span id="g-loc" class="badge"></span>
+          <h1 id="g-name">—</h1>
+          <p id="g-desc"></p>
+          <div class="guide-times">
+            <div class="guide-time-pill">
+              <span id="lbl-checkin">Check-in</span>
+              <strong id="g-checkin">16:00</strong>
+            </div>
+            <div class="guide-time-pill">
+              <span id="lbl-checkout">Check-out</span>
+              <strong id="g-checkout">11:00</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wi-Fi Quick Card -->
+      <section class="panel-card guide-wifi-card">
+        <div>
+          <span class="eyebrow" style="margin-bottom:0.35rem">Wi-Fi</span>
+          <h2 id="g-wifi-ssid" style="margin:0 0 0.25rem">—</h2>
+          <div class="wifi-pass-row">
+            <span id="lbl-wifi-pass" class="cell-sub" style="display:inline">Password:</span>
+            <code id="g-wifi-pass" class="wifi-code">••••••••</code>
+            <button type="button" id="g-wifi-toggle" class="btn-edit-ghost">Mostrar</button>
+          </div>
+        </div>
+        <button type="button" id="g-wifi-copy" class="btn btn-sun">Copiar Password</button>
+      </section>
+
+      <!-- House Manual & Emergency -->
+      <div class="split-grid portal-layout">
+        <section class="panel-card">
+          <h2 id="lbl-manual">Manual Rápido da Casa</h2>
+          <p class="card-sub" id="lbl-manual-sub">Tudo o que precisa para uma estadia tranquila.</p>
+          <div id="g-notes" class="guide-notes"></div>
+        </section>
+
+        <section class="panel-card guide-support-card">
+          <span class="eyebrow" style="margin-bottom:0.35rem" id="lbl-support-eye">Equipa Local · 10 min</span>
+          <h2 id="lbl-support-title">Precisa de ajuda?</h2>
+          <p class="card-sub" id="lbl-support-sub">A nossa equipa familiar vive na zona e responde rapidamente.</p>
+          <div class="stack-form">
+            <a id="g-wa-help" href="https://wa.me/351910000000" target="_blank" rel="noopener noreferrer" class="btn btn-sun btn-block">Falar por WhatsApp</a>
+            <a id="g-tel-help" href="tel:+351910000000" class="btn btn-secondary btn-block">+351 910 000 000</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- Local Tips -->
+      <section class="panel-card">
+        <h2 id="lbl-tips">Curadoria Poente · O Melhor da Margem Sul</h2>
+        <p class="card-sub" id="lbl-tips-sub">As nossas recomendações locais de praias, peixe fresco e compras.</p>
+        <div id="g-tips-grid" class="guide-tips-grid"></div>
+      </section>
+
+      <!-- Concierge Extras -->
+      <section class="panel-card">
+        <h2 id="lbl-concierge">Experiências &amp; Concierge Local</h2>
+        <p class="card-sub" id="lbl-concierge-sub">Reserve em 1 clique diretamente com a equipa Poente.</p>
+        <div id="g-concierge-grid" class="guide-concierge-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="guide-toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

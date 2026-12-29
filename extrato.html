@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poente — Extrato Mensal do Proprietário</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=20261229b">
+  <link rel="stylesheet" href="css/styles.css?v=20261229b">
+  <link rel="stylesheet" href="css/responsive.css?v=20261229b">
+  <link rel="stylesheet" href="css/app-panels.css?v=20261229b">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="js/supabase-config.js?v=20261229b"></script>
+  <script defer src="js/extrato.js?v=20261229b"></script>
+</head>
+<body class="panel-body">
+  <!-- Non-printable Controls Bar -->
+  <header class="panel-header no-print">
+    <div class="container panel-header-inner">
+      <a href="admin.html" class="brand" id="stmt-back-link">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#163A4A"/>
+          <path d="M18 37a14 14 0 0 1 28 0z" fill="#D48A45"/>
+          <path d="M12 41.5c5-2.6 10-2.6 15 0s10 2.6 15 0 7-2 10-1" fill="none" stroke="#FAF8F4" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M16 48.5c4.2-2.1 8.4-2.1 12.6 0s8.4 2.1 12.6 0 4.4-1.2 6.8-.5" fill="none" stroke="#FAF8F4" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Poente</span>
+          <span class="brand-sub">Extrato Mensal</span>
+        </span>
+      </a>
+
+      <div class="panel-header-right">
+        <select id="stmt-prop-select" class="inline-select" aria-label="Selecionar moradia"></select>
+        <input id="stmt-month-input" type="month" class="inline-select" aria-label="Selecionar mês">
+        <button type="button" id="stmt-print-btn" class="btn btn-sun btn-sm">Imprimir / Guardar PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="stmt-denied-view" class="auth-wrap is-hidden">
+    <div class="auth-card" style="text-align:center">
+      <span class="badge badge-ocean">Sessão Necessária</span>
+      <h1>Acesso Restrito ao Extrato</h1>
+      <p>Inicie sessão no Backoffice ou no Portal do Proprietário para consultar e descarregar extratos mensais.</p>
+      <div class="stack-form">
+        <a href="admin.html" class="btn btn-primary btn-block">Entrar no Backoffice</a>
+        <a href="portal.html" class="btn btn-secondary btn-block">Entrar no Portal do Proprietário</a>
+      </div>
+    </div>
+  </main>
+
+  <main id="stmt-sheet-wrap" class="app-main is-hidden">
+    <div class="container">
+      <article class="statement-sheet">
+        <header class="stmt-head">
+          <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#163A4A"/>
+              <path d="M18 37a14 14 0 0 1 28 0z" fill="#D48A45"/>
+              <path d="M12 41.5c5-2.6 10-2.6 15 0s10 2.6 15 0 7-2 10-1" fill="none" stroke="#FAF8F4" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M16 48.5c4.2-2.1 8.4-2.1 12.6 0s8.4 2.1 12.6 0 4.4-1.2 6.8-.5" fill="none" stroke="#FAF8F4" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>
+            </svg>
+            <div class="brand-text">
+              <span class="brand-name">Poente</span>
+              <span class="brand-sub">Gestão de Casas · Costa de Almada</span>
+            </div>
+          </div>
+          <div class="stmt-meta">
+            <strong id="st-period-title">Extrato Mensal</strong>
+            <span id="st-generated-date">Emitido em —</span>
+          </div>
+        </header>
+
+        <section class="stmt-parties">
+          <div>
+            <span class="stmt-label">Moradia</span>
+            <strong id="st-prop-name">—</strong>
+            <span id="st-prop-sub" class="cell-sub">—</span>
+          </div>
+          <div>
+            <span class="stmt-label">Proprietário</span>
+            <strong id="st-owner-name">—</strong>
+            <span id="st-owner-sub" class="cell-sub">—</span>
+          </div>
+          <div>
+            <span class="stmt-label">Plano Contratado</span>
+            <strong id="st-plan-name">—</strong>
+            <span id="st-plan-sub" class="cell-sub">—</span>
+          </div>
+        </section>
+
+        <section class="stmt-summary-grid">
+          <div class="stmt-kpi">
+            <span>Noites Reservadas</span>
+            <strong id="st-nights-booked">0</strong>
+          </div>
+          <div class="stmt-kpi">
+            <span>Uso Próprio / Limpezas</span>
+            <strong id="st-nights-other">0 / 0</strong>
+          </div>
+          <div class="stmt-kpi">
+            <span>Receita Bruta</span>
+            <strong id="st-gross">0 €</strong>
+          </div>
+          <div class="stmt-kpi highlight">
+            <span>Líquido a Transferir</span>
+            <strong id="st-net">0 €</strong>
+          </div>
+        </section>
+
+        <section class="stmt-section">
+          <h2>Discriminação Financeira</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rubrica</th>
+                <th style="text-align:right">Valor (EUR)</th>
+              </tr>
+            </thead>
+            <tbody id="st-finance-tbody"></tbody>
+          </table>
+        </section>
+
+        <section class="stmt-section">
+          <h2>Registo de Reservas &amp; Ocupação no Mês</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Nota</th>
+                <th style="text-align:right">Valor Bruto</th>
+              </tr>
+            </thead>
+            <tbody id="st-cal-tbody"></tbody>
+          </table>
+        </section>
+
+        <section class="stmt-section">
+          <h2>Vistorias &amp; Manutenções no Mês</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Descrição</th>
+                <th>Fotos</th>
+                <th style="text-align:right">Custo</th>
+              </tr>
+            </thead>
+            <tbody id="st-insp-tbody"></tbody>
+          </table>
+        </section>
+
+        <footer class="stmt-footer">
+          <span>Poente · Marisol · Aroeira · Charneca de Caparica · ola@poente.pt</span>
+          <span>Documento informativo gerado automaticamente a partir dos registos da moradia.</span>
+        </footer>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-label="Moradia costeira moderna na Aroeira com piscina e pinheiros-mansos ao pôr-do-sol">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#224C5E"/>
+      <stop offset="32%" stop-color="#4A7A86"/>
+      <stop offset="62%" stop-color="#D9A87E"/>
+      <stop offset="86%" stop-color="#F2CBA0"/>
+      <stop offset="100%" stop-color="#FAF0DF"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="72%" cy="39%" r="34%">
+      <stop offset="0%" stop-color="#FFF4DA" stop-opacity="0.95"/>
+      <stop offset="28%" stop-color="#F3C17B" stop-opacity="0.65"/>
+      <stop offset="65%" stop-color="#D48A45" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#D48A45" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2B6777"/>
+      <stop offset="100%" stop-color="#163A4A"/>
+    </linearGradient>
+    <linearGradient id="pool" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4D9AA8"/>
+      <stop offset="48%" stop-color="#2B7484"/>
+      <stop offset="100%" stop-color="#163F4F"/>
+    </linearGradient>
+    <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EDE4D5"/>
+      <stop offset="100%" stop-color="#D9CEBC"/>
+    </linearGradient>
+    <linearGradient id="wallLight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FDFBF7"/>
+      <stop offset="100%" stop-color="#F1EAE0"/>
+    </linearGradient>
+    <linearGradient id="wallShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCD2C2"/>
+      <stop offset="100%" stop-color="#C8BBA7"/>
+    </linearGradient>
+    <linearGradient id="windowGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCE0B0"/>
+      <stop offset="55%" stop-color="#DF9A52"/>
+      <stop offset="100%" stop-color="#B0682F"/>
+    </linearGradient>
+    <linearGradient id="windowDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#244B5C"/>
+      <stop offset="100%" stop-color="#142F3B"/>
+    </linearGradient>
+    <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5E7B6A"/>
+      <stop offset="100%" stop-color="#3F5B4C"/>
+    </linearGradient>
+    <linearGradient id="pineCanopy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5A7A67"/>
+      <stop offset="100%" stop-color="#2F4A3D"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9A6D44"/>
+      <stop offset="100%" stop-color="#6F4B2D"/>
+    </linearGradient>
+    <clipPath id="poolClip">
+      <polygon points="190,710 925,672 1045,830 140,860"/>
+    </clipPath>
+  </defs>
+
+  <!-- Sky & Golden Hour Sun -->
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <rect width="1200" height="900" fill="url(#sunGlow)"/>
+  <circle cx="865" cy="350" r="88" fill="#FCE5B5" opacity="0.92"/>
+  <circle cx="865" cy="350" r="76" fill="#F4C079" opacity="0.55"/>
+
+  <!-- Soft Coastal Clouds -->
+  <g opacity="0.28" fill="#FAF0E1">
+    <path d="M90 190c40-18 110-18 165-4 32 8 78 6 105 16H60c8-6 18-8 30-12z"/>
+    <path d="M620 145c50-16 130-16 185-2 28 7 68 4 95 14H580c12-6 24-9 40-12z"/>
+    <path d="M960 250c35-10 90-10 130 2 22 6 50 5 70 10H930c8-5 18-9 30-12z"/>
+  </g>
+
+  <!-- Distant Atlantic Horizon & Hills -->
+  <path d="M0 518 Q260 500 520 515 T1200 508 L1200 565 L0 565 Z" fill="#3B6C78" opacity="0.45"/>
+  <rect x="0" y="535" width="1200" height="32" fill="url(#ocean)" opacity="0.72"/>
+  <!-- Shimmer on distant sea -->
+  <g fill="#F8D7A4" opacity="0.45">
+    <rect x="780" y="542" width="160" height="2" rx="1"/>
+    <rect x="815" y="548" width="100" height="2" rx="1"/>
+    <rect x="835" y="554" width="60" height="1.8" rx="1"/>
+  </g>
+
+  <!-- Background Umbrella Stone Pines (Pinheiros-Mansos) -->
+  <g id="pines-back">
+    <!-- Left Tall Pine -->
+    <path d="M128 565 Q138 440 120 320" stroke="#4D3D30" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <path d="M122 360 Q95 335 78 318" stroke="#4D3D30" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M126 355 Q162 330 185 316" stroke="#4D3D30" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M15 315 Q35 232 135 225 Q235 220 265 292 Q250 328 190 326 Q115 338 50 330 Q18 330 15 315 Z" fill="url(#pineCanopy)"/>
+    <path d="M40 282 Q130 232 232 272 Q195 292 128 290 Q70 294 40 282 Z" fill="#71947C" opacity="0.38"/>
+
+    <!-- Mid-left Pine -->
+    <path d="M268 575 Q272 478 260 392" stroke="#4D3D30" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M190 392 Q212 330 278 326 Q348 324 366 382 Q342 406 276 404 Q212 408 190 392 Z" fill="#466553"/>
+
+    <!-- Right Tall Pine -->
+    <path d="M1065 595 Q1048 445 1068 278" stroke="#463529" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <path d="M1062 335 Q1020 305 995 285" stroke="#463529" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M1065 322 Q1108 292 1138 278" stroke="#463529" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M930 272 Q960 175 1085 168 Q1190 164 1218 242 Q1200 288 1110 290 Q1000 295 930 272 Z" fill="url(#pineCanopy)"/>
+    <path d="M956 238 Q1065 180 1192 225 Q1135 248 1060 245 Q998 248 956 238 Z" fill="#D9A87E" opacity="0.22"/>
+
+    <!-- Distant Pine Line -->
+    <path d="M0 568 Q80 518 160 548 T360 545 T580 540 T820 538 T1040 532 T1200 545 L1200 620 L0 620 Z" fill="#3C5849"/>
+  </g>
+
+  <!-- Manicured Lawn & Limestone Garden Plane -->
+  <rect x="0" y="568" width="1200" height="332" fill="url(#lawn)"/>
+  <polygon points="0,630 1200,602 1200,900 0,900" fill="url(#deck)"/>
+  <!-- Subtle Limestone Tile Grid -->
+  <g stroke="#CBBFA9" stroke-width="1" opacity="0.55">
+    <line x1="0" y1="680" x2="1200" y2="652"/>
+    <line x1="0" y1="742" x2="1200" y2="710"/>
+    <line x1="0" y1="818" x2="1200" y2="782"/>
+    <line x1="160" y1="628" x2="80" y2="900"/>
+    <line x1="390" y1="622" x2="340" y2="900"/>
+    <line x1="650" y1="616" x2="640" y2="900"/>
+    <line x1="920" y1="610" x2="990" y2="900"/>
+  </g>
+
+  <!-- Modern Portuguese Coastal Villa -->
+  <g id="villa">
+    <!-- Ground Contact Shadow -->
+    <polygon points="180,632 950,606 1010,645 145,665" fill="#163A4A" opacity="0.14"/>
+
+    <!-- Ground Floor Back Volume -->
+    <rect x="240" y="472" width="675" height="160" fill="url(#wallShade)"/>
+    <!-- Main Whitewashed Ground Volume -->
+    <polygon points="210,468 790,468 790,635 210,638" fill="url(#wallLight)"/>
+    <!-- Side Wing (Warm Stone) -->
+    <polygon points="790,468 955,482 955,618 790,635" fill="#DFD5C5"/>
+    <!-- Vertical Wood Privacy Slats on Wing -->
+    <g fill="url(#wood)" opacity="0.88">
+      <rect x="818" y="492" width="7" height="126" rx="1"/>
+      <rect x="833" y="493" width="7" height="124" rx="1"/>
+      <rect x="848" y="494" width="7" height="122" rx="1"/>
+      <rect x="863" y="495" width="7" height="120" rx="1"/>
+      <rect x="878" y="496" width="7" height="118" rx="1"/>
+      <rect x="893" y="497" width="7" height="116" rx="1"/>
+    </g>
+
+    <!-- Recessed Living Room Terrace & Glowing Windows -->
+    <rect x="268" y="502" width="445" height="134" fill="#2A3E46"/>
+    <!-- Warm Illuminated Interior Glass -->
+    <rect x="278" y="510" width="136" height="124" fill="url(#windowGlow)"/>
+    <rect x="424" y="510" width="142" height="124" fill="url(#windowGlow)" opacity="0.9"/>
+    <rect x="576" y="510" width="128" height="124" fill="url(#windowDark)"/>
+    <!-- Window Reflections -->
+    <polygon points="278,510 340,510 296,634 278,634" fill="#FFFFFF" opacity="0.16"/>
+    <polygon points="576,510 645,510 600,634 576,634" fill="#F2CBA0" opacity="0.18"/>
+    <!-- Minimalist Interior Silhouette Hint -->
+    <rect x="308" y="592" width="84" height="26" rx="4" fill="#6E4F37" opacity="0.5"/>
+    <rect x="454" y="582" width="78" height="36" rx="2" fill="#5D422E" opacity="0.38"/>
+
+    <!-- Window Mullions -->
+    <g stroke="#1C2C33" stroke-width="5">
+      <line x1="278" y1="510" x2="704" y2="510"/>
+      <line x1="419" y1="510" x2="419" y2="634"/>
+      <line x1="571" y1="510" x2="571" y2="634"/>
+    </g>
+
+    <!-- Wooden Pergola Over Terrace -->
+    <rect x="210" y="468" width="585" height="16" fill="#C4B6A1"/>
+    <g fill="url(#wood)">
+      <rect x="212" y="484" width="10" height="152"/>
+      <rect x="768" y="484" width="12" height="150"/>
+      <rect x="212" y="462" width="568" height="12" rx="2"/>
+    </g>
+    <!-- Pergola Shadow Stripes -->
+    <g fill="#163A4A" opacity="0.09">
+      <rect x="235" y="484" width="14" height="15"/>
+      <rect x="268" y="484" width="14" height="15"/>
+      <rect x="301" y="484" width="14" height="15"/>
+      <rect x="334" y="484" width="14" height="15"/>
+      <rect x="367" y="484" width="14" height="15"/>
+      <rect x="400" y="484" width="14" height="15"/>
+      <rect x="433" y="484" width="14" height="15"/>
+    </g>
+
+    <!-- Upper Cantilevered Volume -->
+    <polygon points="315,342 872,342 872,468 315,468" fill="url(#wallLight)"/>
+    <polygon points="872,342 948,366 948,482 872,468" fill="#D5CBB9"/>
+    <!-- Thin Dark Roof Fascia -->
+    <polygon points="300,334 880,334 958,360 950,368 872,344 300,344" fill="#163A4A"/>
+    <!-- Upper Balcony Shadow -->
+    <rect x="315" y="458" width="557" height="10" fill="#163A4A" opacity="0.1"/>
+    <!-- Upper Floor Wide Panoramic Window -->
+    <rect x="362" y="368" width="265" height="86" fill="url(#windowGlow)" opacity="0.88"/>
+    <rect x="652" y="368" width="175" height="86" fill="url(#windowDark)"/>
+    <g stroke="#1C2C33" stroke-width="4.5">
+      <rect x="362" y="368" width="265" height="86" fill="none"/>
+      <line x1="494" y1="368" x2="494" y2="454"/>
+      <rect x="652" y="368" width="175" height="86" fill="none"/>
+      <line x1="740" y1="368" x2="740" y2="454"/>
+    </g>
+    <!-- Glass Balcony Rail -->
+    <rect x="315" y="438" width="557" height="30" fill="#E8F1F2" opacity="0.22"/>
+    <line x1="315" y1="438" x2="872" y2="438" stroke="#163A4A" stroke-width="1.5" opacity="0.45"/>
+
+    <!-- Warm Exterior Sconces -->
+    <circle cx="242" cy="542" r="18" fill="#F6C885" opacity="0.32"/>
+    <rect x="239" y="535" width="6" height="14" rx="2" fill="#2A3E46"/>
+    <circle cx="742" cy="542" r="18" fill="#F6C885" opacity="0.32"/>
+    <rect x="739" y="535" width="6" height="14" rx="2" fill="#2A3E46"/>
+  </g>
+
+  <!-- Minimalist Garden Planters & Olive Bushes -->
+  <g fill="#4E6B5C">
+    <ellipse cx="176" cy="635" rx="48" ry="26"/>
+    <ellipse cx="145" cy="645" rx="34" ry="20" fill="#3C5649"/>
+    <ellipse cx="972" cy="618" rx="44" ry="24"/>
+    <ellipse cx="1010" cy="628" rx="36" ry="20" fill="#3C5649"/>
+  </g>
+
+  <!-- Beige Linen Sun Loungers & Side Table -->
+  <g id="loungers">
+    <!-- Shadow -->
+    <polygon points="310,672 415,668 422,684 304,688" fill="#163A4A" opacity="0.16"/>
+    <!-- Lounger 1 -->
+    <polygon points="318,656 410,652 414,668 310,672" fill="#FAF6EE"/>
+    <polygon points="318,656 348,634 358,636 330,656" fill="#EFE7DA"/>
+    <rect x="315" y="668" width="94" height="5" fill="#7D5A3B"/>
+    <!-- Lounger 2 -->
+    <polygon points="452,650 544,646 548,662 444,666" fill="#FAF6EE"/>
+    <polygon points="452,650 482,628 492,630 464,650" fill="#EFE7DA"/>
+    <rect x="449" y="662" width="94" height="5" fill="#7D5A3B"/>
+    <!-- Terracotta Side Table -->
+    <ellipse cx="430" cy="656" rx="14" ry="5" fill="#C97F49"/>
+    <rect x="424" y="656" width="12" height="12" fill="#A96535"/>
+    <!-- Linen Parasol -->
+    <line x1="650" y1="646" x2="650" y2="546" stroke="#7D5A3B" stroke-width="5"/>
+    <path d="M565 556 Q650 512 735 556 Q692 560 650 558 Q608 560 565 556 Z" fill="#F5EFE4"/>
+    <path d="M650 526 Q698 534 735 556 Q695 559 650 558 Z" fill="#E3D9C7" opacity="0.65"/>
+  </g>
+
+  <!-- Rectangular Swimming Pool with Sunset Reflections -->
+  <g id="swimming-pool">
+    <!-- Coping Border -->
+    <polygon points="175,702 936,664 1068,842 122,874" fill="#F6F1E8" stroke="#CFC3AE" stroke-width="2"/>
+    <!-- Water Surface -->
+    <polygon points="190,710 925,672 1045,830 140,860" fill="url(#pool)"/>
+    <!-- Submerged Steps -->
+    <g clip-path="url(#poolClip)">
+      <polygon points="190,710 295,704 282,732 178,738" fill="#6BB2BE" opacity="0.45"/>
+      <polygon points="178,738 282,732 270,758 166,765" fill="#529CA9" opacity="0.38"/>
+      <!-- Soft Sun Reflections & Ripples -->
+      <path d="M260 742 Q420 732 580 740 T900 726" stroke="#FAF2E4" stroke-width="2.2" fill="none" opacity="0.28"/>
+      <path d="M210 785 Q390 772 570 782 T960 765" stroke="#FAF2E4" stroke-width="2" fill="none" opacity="0.22"/>
+      <path d="M300 822 Q510 812 720 820 T1010 806" stroke="#F6C885" stroke-width="3" fill="none" opacity="0.34"/>
+      <polygon points="730,680 865,674 960,834 785,840" fill="#F6C885" opacity="0.16"/>
+      <ellipse cx="835" cy="742" rx="95" ry="18" fill="#FCE5B5" opacity="0.22"/>
+      <!-- Inner Water Edge Shadow -->
+      <polyline points="190,710 925,672 1045,830" fill="none" stroke="#0E2833" stroke-width="10" opacity="0.28"/>
+    </g>
+  </g>
+
+  <!-- Foreground Subtle Coastal Grass Framing -->
+  <g fill="#2E4A3E" opacity="0.9">
+    <path d="M0 785 Q52 770 88 815 Q120 858 148 900 H0 Z"/>
+    <path d="M1200 775 Q1135 765 1098 812 Q1068 852 1040 900 H1200 Z"/>
+  </g>
+
+  <!-- Subtle Editorial Vignette -->
+  <rect width="1200" height="900" fill="none" stroke="#163A4A" stroke-opacity="0.06" stroke-width="16"/>
+</svg>

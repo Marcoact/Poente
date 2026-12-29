@@ -1,0 +1,219 @@
+/* ==========================================================================
+   POENTE — Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .nav-links a {
+    font-size: 0.84rem;
+  }
+
+  .audience-tab {
+    padding: 0.38rem 0.68rem;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 1060px) {
+  .nav-links {
+    gap: 1.15rem;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+  }
+
+  .hero-floating-card {
+    left: 1rem;
+    bottom: 1rem;
+  }
+
+  .pillars-grid,
+  .plans-grid,
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pillars-grid > .pillar-card:last-child,
+  .plans-grid > .plan-card:last-child,
+  .portfolio-grid > .property-card:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+
+  .experiences-grid,
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portal-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .site-header .audience-switch {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .panel-header .audience-switch {
+    display: none;
+  }
+
+  .nav-links,
+  .header-actions .btn-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-grid,
+  .simulator-card,
+  .about-box,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-media {
+    order: -1;
+  }
+
+  .trust-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trust-item:nth-child(2) {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  .pillars-grid,
+  .plans-grid,
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pillars-grid > .pillar-card:last-child,
+  .plans-grid > .plan-card:last-child,
+  .portfolio-grid > .property-card:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  .monthly-bars {
+    gap: 0.4rem;
+    height: 140px;
+  }
+
+  .inspection-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .insp-date {
+    grid-column: 1 / -1;
+    margin-bottom: -0.45rem;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --header-h: 68px;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .hero-floating-card {
+    position: static;
+    margin-top: 0.9rem;
+    max-width: none;
+  }
+
+  .trust-bar {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .trust-item:not(:last-child) {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding-right: 0;
+    padding-bottom: 0.9rem;
+  }
+
+  .segmented {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .experiences-grid,
+  .steps-grid,
+  .portal-kpi-grid,
+  .form-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-topbar {
+    justify-content: center;
+  }
+
+  .portal-address {
+    display: none;
+  }
+
+  .portal-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .portal-tab {
+    flex: 1;
+    padding-inline: 0.45rem;
+    font-size: 0.74rem;
+  }
+
+  .cal-grid {
+    gap: 0.25rem;
+  }
+
+  .cal-day {
+    min-height: 44px;
+    font-size: 0.76rem;
+    padding: 0.35rem 0.2rem;
+  }
+
+  .cal-day small {
+    display: none;
+  }
+
+  .monthly-bars {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    height: auto;
+    row-gap: 1.2rem;
+  }
+
+  .m-bar-col {
+    height: 110px;
+  }
+
+  .wa-float {
+    width: 48px;
+    height: 48px;
+    right: 1rem;
+    bottom: 1rem;
+  }
+}

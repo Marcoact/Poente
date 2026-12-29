@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Interior luminoso de moradia na Marisol aberto para o terraço e piscina">
+  <defs>
+    <linearGradient id="mrSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A808F"/>
+      <stop offset="60%" stop-color="#DFB88F"/>
+      <stop offset="100%" stop-color="#FAE8CF"/>
+    </linearGradient>
+    <linearGradient id="mrWallL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EFE8DC"/>
+      <stop offset="100%" stop-color="#FAF6EE"/>
+    </linearGradient>
+    <linearGradient id="mrFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DFD1BA"/>
+      <stop offset="100%" stop-color="#C8B499"/>
+    </linearGradient>
+    <linearGradient id="mrSunBeam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCE4B4" opacity="0.55"/>
+      <stop offset="100%" stop-color="#FCE4B4" opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mrPool" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#58A3B0"/>
+      <stop offset="100%" stop-color="#256777"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ceiling -->
+  <polygon points="0,0 800,0 680,108 120,108" fill="#F7F2E9"/>
+  <!-- Left & Right Interior Walls -->
+  <polygon points="0,0 120,108 120,445 0,600" fill="url(#mrWallL)"/>
+  <polygon points="800,0 680,108 680,445 800,600" fill="#E6DDD0"/>
+  <!-- Back Wall Frame around sliding doors -->
+  <rect x="120" y="108" width="560" height="337" fill="#FAF6EE"/>
+
+  <!-- Outdoor View through Floor-to-Ceiling Glass -->
+  <rect x="165" y="138" width="470" height="295" fill="url(#mrSky)"/>
+  <!-- Pines outside -->
+  <path d="M165 292 Q235 232 320 264 T510 250 T635 268 V335 H165 Z" fill="#466553"/>
+  <path d="M250 328 V215" stroke="#4D3D30" stroke-width="6"/>
+  <ellipse cx="250" cy="210" rx="58" ry="20" fill="#3B5848"/>
+  <!-- Wooden pergola terrace & pool outside -->
+  <rect x="165" y="330" width="470" height="34" fill="#B5895F"/>
+  <rect x="165" y="364" width="470" height="69" fill="#E5DBCA"/>
+  <polygon points="210,378 585,378 615,433 185,433" fill="url(#mrPool)"/>
+  <line x1="250" y1="402" x2="520" y2="402" stroke="#FFFFFF" stroke-width="2" opacity="0.3"/>
+
+  <!-- Sliding Door Frames -->
+  <g stroke="#1C313A" stroke-width="6" fill="none">
+    <rect x="165" y="138" width="470" height="295"/>
+    <line x1="322" y1="138" x2="322" y2="433"/>
+    <line x1="478" y1="138" x2="478" y2="433"/>
+  </g>
+  <!-- Sheer Linen Curtain Left & Right -->
+  <path d="M122 108 H188 Q178 270 194 445 H122 Z" fill="#FAF6EF" opacity="0.92"/>
+  <path d="M612 108 H678 V445 H606 Q622 270 612 108 Z" fill="#F2ECE0" opacity="0.92"/>
+
+  <!-- Natural Oak Floor -->
+  <polygon points="0,600 120,445 680,445 800,600" fill="url(#mrFloor)"/>
+  <!-- Golden Afternoon Sunlight Cast Across Floor -->
+  <polygon points="165,445 480,445 360,600 10,600" fill="url(#mrSunBeam)"/>
+
+  <!-- Woven Jute Rug -->
+  <polygon points="150,485 650,485 710,578 90,578" fill="#E3D4B9" stroke="#D1BFA0" stroke-width="2"/>
+
+  <!-- Minimalist Linen Sofa -->
+  <g id="sofa">
+    <rect x="195" y="422" width="248" height="62" rx="10" fill="#F5EFE4"/>
+    <rect x="184" y="438" width="26" height="58" rx="7" fill="#E8DFD0"/>
+    <rect x="428" y="438" width="26" height="58" rx="7" fill="#E8DFD0"/>
+    <rect x="206" y="468" width="224" height="32" rx="6" fill="#EBE2D3"/>
+    <!-- Warm terracotta & ocean cushions -->
+    <rect x="218" y="436" width="42" height="34" rx="6" fill="#C97F49"/>
+    <rect x="380" y="436" width="42" height="34" rx="6" fill="#2B6777"/>
+    <!-- Sofa wood legs -->
+    <rect x="206" y="500" width="8" height="12" fill="#7D5A3B"/>
+    <rect x="426" y="500" width="8" height="12" fill="#7D5A3B"/>
+  </g>
+
+  <!-- Oak Coffee Table & Terracotta Vase -->
+  <polygon points="278,522 465,522 480,544 265,544" fill="#9E7348"/>
+  <rect x="285" y="544" width="10" height="22" fill="#6F4B2D"/>
+  <rect x="450" y="544" width="10" height="22" fill="#6F4B2D"/>
+  <path d="M352 522 Q346 502 356 492 H372 Q382 502 376 522 Z" fill="#C77442"/>
+  <path d="M364 492 Q358 470 342 462 M364 492 Q370 468 386 458" stroke="#4E6B5C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Pendant Woven Lamp -->
+  <line x1="560" y1="0" x2="560" y2="188" stroke="#3D3127" stroke-width="2"/>
+  <path d="M510 218 Q560 165 610 218 Z" fill="#D5B285"/>
+
+  <!-- Framed Coastal Print on Left Wall -->
+  <polygon points="22,190 92,218 92,342 22,360" fill="#FFFFFF" stroke="#B7A892" stroke-width="4"/>
+  <polygon points="32,208 82,228 82,326 32,339" fill="#DCE6E8"/>
+  <circle cx="57" cy="260" r="14" fill="#D48A45" opacity="0.85"/>
+  <polygon points="32,285 82,285 82,326 32,339" fill="#2B6777" opacity="0.75"/>
+</svg>

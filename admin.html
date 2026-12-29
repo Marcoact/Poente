@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poente — Login &amp; Backoffice</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=20261229b">
+  <link rel="stylesheet" href="css/styles.css?v=20261229b">
+  <link rel="stylesheet" href="css/responsive.css?v=20261229b">
+  <link rel="stylesheet" href="css/app-panels.css?v=20261229b">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="js/supabase-config.js?v=20261229b"></script>
+  <script defer src="js/qr.js?v=20261229b"></script>
+  <script defer src="js/admin.js?v=20261229b"></script>
+</head>
+<body class="panel-body">
+  <header class="panel-header">
+    <div class="container panel-header-inner">
+      <a href="index.html" class="brand" aria-label="Voltar ao site Poente">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#163A4A"/>
+          <path d="M18 37a14 14 0 0 1 28 0z" fill="#D48A45"/>
+          <path d="M12 41.5c5-2.6 10-2.6 15 0s10 2.6 15 0 7-2 10-1" fill="none" stroke="#FAF8F4" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M16 48.5c4.2-2.1 8.4-2.1 12.6 0s8.4 2.1 12.6 0 4.4-1.2 6.8-.5" fill="none" stroke="#FAF8F4" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Poente</span>
+          <span class="brand-sub">Backoffice Equipa</span>
+        </span>
+      </a>
+
+      <div class="panel-header-right">
+        <span id="admin-user-email" class="panel-user-email"></span>
+        <button type="button" id="admin-pw-btn" class="btn btn-secondary btn-sm is-hidden">Alterar Password</button>
+        <a href="index.html" class="btn btn-secondary btn-sm">Ver Site</a>
+        <button type="button" id="admin-logout-btn" class="btn btn-primary btn-sm is-hidden">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Initial Login View (Team Only — public signup removed for security) -->
+  <main id="admin-login-view" class="auth-wrap">
+    <div class="auth-card">
+      <span class="badge badge-ocean">Acesso Seguro · Supabase Auth</span>
+      <h1 id="auth-heading">Entrar na Poente</h1>
+      <p id="auth-subtitle">Área exclusiva da equipa Poente para gerir clientes, moradias, reservas e vistorias.</p>
+
+      <div id="admin-auth-alert" class="auth-alert is-error" hidden></div>
+
+      <form id="admin-login-form" class="stack-form">
+        <div class="form-field">
+          <label for="login-email">Utilizador ou E-mail</label>
+          <input id="login-email" type="text" autocomplete="username" required placeholder="admin ou seu-email@poente.pt">
+        </div>
+        <div class="form-field">
+          <label for="login-password">Palavra-passe</label>
+          <input id="login-password" type="password" autocomplete="current-password" required minlength="8" placeholder="Mínimo 8 caracteres">
+        </div>
+        <button type="submit" id="admin-login-submit" class="btn btn-primary btn-lg btn-block">Entrar no Backoffice</button>
+      </form>
+
+      <div class="auth-footer-link">
+        É proprietário? <a href="portal.html">Aceder ao Portal do Proprietário</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Unauthorized Team Member View -->
+  <main id="admin-denied-view" class="auth-wrap is-hidden">
+    <div class="auth-card">
+      <span class="badge">Acesso Pendente</span>
+      <h1>Conta sem permissão de equipa</h1>
+      <p>A sua sessão é válida, mas esta conta ainda não consta na tabela <code>public.team_members</code>.</p>
+      <div class="auth-alert is-info">
+        Peça a um administrador para adicionar este <strong>User ID</strong>:<br>
+        <code id="denied-user-id">—</code>
+      </div>
+      <div class="stack-form">
+        <button type="button" id="copy-uid-btn" class="btn btn-secondary btn-block">Copiar User ID</button>
+        <a href="portal.html" class="btn btn-sun btn-block">Abrir Portal do Proprietário</a>
+        <button type="button" id="denied-logout-btn" class="btn btn-primary btn-block">Terminar Sessão</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Authenticated App View -->
+  <main id="admin-app-view" class="app-main is-hidden">
+    <div class="container">
+      <div class="app-title-row">
+        <div>
+          <h1>Painel de Operações Poente</h1>
+          <p id="admin-welcome-sub">Ligado ao Supabase PostgreSQL (eu-west-3) com Row Level Security ativo.</p>
+        </div>
+        <button type="button" id="admin-refresh-btn" class="btn btn-secondary btn-sm">Atualizar Dados</button>
+      </div>
+
+      <div class="app-kpi-row">
+        <div class="app-kpi">
+          <span>Clientes Ativos</span>
+          <strong id="kpi-clients">0</strong>
+        </div>
+        <div class="app-kpi">
+          <span>Pedidos Novos</span>
+          <strong id="kpi-inquiries">0</strong>
+        </div>
+        <div class="app-kpi">
+          <span>Moradias</span>
+          <strong id="kpi-properties">0</strong>
+        </div>
+        <div class="app-kpi">
+          <span>Vistorias Registadas</span>
+          <strong id="kpi-inspections">0</strong>
+        </div>
+      </div>
+
+      <div class="app-tabs" role="tablist" aria-label="Secções do Backoffice">
+        <button type="button" class="app-tab is-active" role="tab" aria-selected="true" data-admin-tab="clients">Clientes</button>
+        <button type="button" class="app-tab" role="tab" aria-selected="false" data-admin-tab="bookings">Reservas</button>
+        <button type="button" class="app-tab" role="tab" aria-selected="false" data-admin-tab="inquiries">Pedidos (CRM)</button>
+        <button type="button" class="app-tab" role="tab" aria-selected="false" data-admin-tab="properties">Moradias</button>
+        <button type="button" class="app-tab" role="tab" aria-selected="false" data-admin-tab="operations">Vistorias &amp; Calendário</button>
+        <button type="button" class="app-tab" role="tab" aria-selected="false" data-admin-tab="guides">Guias &amp; QR</button>
+      </div>
+
+      <!-- TAB 1: CLIENTS -->
+      <section id="admin-panel-clients" class="app-panel is-active" role="tabpanel">
+        <div class="split-grid">
+          <div class="panel-card">
+            <h2 id="client-form-title">Novo Cliente</h2>
+            <p class="card-sub">Crie ou edite proprietários e hóspedes diretamente na base de dados.</p>
+            <div id="client-edit-banner" class="edit-banner" hidden>
+              <span id="client-edit-text">A editar cliente</span>
+              <button type="button" id="client-cancel-edit" class="btn-edit-ghost">Cancelar</button>
+            </div>
+            <form id="client-form" class="stack-form">
+              <div class="row-2">
+                <div class="form-field">
+                  <label for="c-type">Tipo *</label>
+                  <select id="c-type">
+                    <option value="owner">Proprietário</option>
+                    <option value="guest">Hóspede</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="c-lang">Idioma</label>
+                  <select id="c-lang">
+                    <option value="pt">PT</option>
+                    <option value="en">EN</option>
+                    <option value="fr">FR</option>
+                    <option value="es">ES</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="c-name">Nome completo *</label>
+                <input id="c-name" type="text" required minlength="2" maxlength="120" placeholder="Ex.: Carlos Ferreira">
+              </div>
+              <div class="form-field">
+                <label for="c-email">E-mail *</label>
+                <input id="c-email" type="email" required placeholder="carlos@email.pt">
+              </div>
+              <div class="row-2">
+                <div class="form-field">
+                  <label for="c-phone">Telefone / WhatsApp</label>
+                  <input id="c-phone" type="tel" maxlength="40" placeholder="+351 9xx xxx xxx">
+                </div>
+                <div class="form-field">
+                  <label for="c-nif">NIF (opcional)</label>
+                  <input id="c-nif" type="text" maxlength="25" placeholder="000 000 000">
+                </div>
+              </div>
+              <div class="row-2">
+                <div class="form-field">
+                  <label for="c-plan">Plano</label>
+                  <select id="c-plan">
+                    <option value="full">Gestão Total 360°</option>
+                    <option value="homecare">Home Care</option>
+                    <option value="mid">Média Duração</option>
+                    <option value="none">Sem plano</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="c-status">Estado</label>
+                  <select id="c-status">
+                    <option value="active">Ativo</option>
+                    <option value="lead">Lead</option>
+                    <option value="inactive">Inativo</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="c-notes">Notas internas</label>
+                <textarea id="c-notes" rows="3" maxlength="2000" placeholder="Chaves, código de portão, preferências..."></textarea>
+              </div>
+              <button type="submit" id="client-submit-btn" class="btn btn-sun btn-block">Guardar Cliente</button>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="toolbar">
+              <h2 style="margin:0">Base de Clientes</h2>
+              <div class="action-group">
+                <select id="clients-filter-type" class="inline-select" aria-label="Filtrar por tipo">
+                  <option value="all">Todos</option>
+                  <option value="owner">Proprietários</option>
+                  <option value="guest">Hóspedes</option>
+                </select>
+                <select id="clients-filter-status" class="inline-select" aria-label="Filtrar por estado">
+                  <option value="all">Todos estados</option>
+                  <option value="active">Ativo</option>
+                  <option value="lead">Lead</option>
+                  <option value="inactive">Inativo</option>
+                </select>
+                <input id="clients-search" type="search" class="search-input" placeholder="Pesquisar nome ou e-mail...">
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Cliente</th>
+                    <th>Tipo / Plano</th>
+                    <th>Contacto</th>
+                    <th>Estado</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="clients-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: DIRECT BOOKINGS -->
+      <section id="admin-panel-bookings" class="app-panel" role="tabpanel">
+        <div class="panel-card">
+          <div class="toolbar">
+            <div>
+              <h2>Reservas Diretas</h2>
+              <p class="card-sub" style="margin:0">Reservas feitas em <code>reservar.html</code>. Cancelar uma reserva liberta automaticamente as datas no calendário.</p>
+            </div>
+            <div class="action-group">
+              <input id="bookings-search" type="search" class="search-input" placeholder="Pesquisar código ou hóspede...">
+              <select id="bookings-filter-status" class="inline-select" aria-label="Filtrar reservas por estado">
+                <option value="all">Todos os estados</option>
+                <option value="pending">Pendente</option>
+                <option value="confirmed">Confirmada</option>
+                <option value="completed">Concluída</option>
+                <option value="cancelled">Cancelada</option>
+              </select>
+              <a href="reservar.html" target="_blank" rel="noopener noreferrer" class="btn btn-sun btn-sm">Abrir Página de Reservas</a>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Código / Moradia</th>
+                  <th>Datas &amp; Hóspedes</th>
+                  <th>Hóspede</th>
+                  <th>Total</th>
+                  <th>Estado / Pagamento</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: INQUIRIES (CRM) -->
+      <section id="admin-panel-inquiries" class="app-panel" role="tabpanel">
+        <div class="panel-card">
+          <div class="toolbar">
+            <div>
+              <h2>Pedidos Recebidos (CRM)</h2>
+              <p class="card-sub" style="margin:0">Pedidos vindos do site público ou registados manualmente (chamada/WhatsApp).</p>
+            </div>
+            <div class="action-group">
+              <input id="inquiries-search" type="search" class="search-input" placeholder="Pesquisar pedido...">
+              <select id="inquiries-filter-status" class="inline-select" aria-label="Filtrar por estado">
+                <option value="all">Todos os estados</option>
+                <option value="new">Novo</option>
+                <option value="contacted">Contactado</option>
+                <option value="visit_scheduled">Visita agendada</option>
+                <option value="converted">Convertido</option>
+                <option value="archived">Arquivado</option>
+              </select>
+              <button type="button" id="toggle-inquiry-form-btn" class="btn btn-sun btn-sm">+ Novo Pedido</button>
+            </div>
+          </div>
+
+          <div id="inquiry-drawer" class="inline-drawer-card" hidden>
+            <form id="inquiry-form" class="stack-form">
+              <div class="row-2">
+                <div class="form-field">
+                  <label for="inq-type">Tipo *</label>
+                  <select id="inq-type">
+                    <option value="owner">Proprietário</option>
+                    <option value="guest">Hóspede</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="inq-zone">Zona</label>
+                  <select id="inq-zone">
+                    <option value="aroeira">Aroeira</option>
+                    <option value="marisol">Marisol</option>
+                    <option value="charneca">Charneca de Caparica</option>
+                    <option value="fonte_telha">Fonte da Telha</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row-2">
+                <div class="form-field">
+                  <label for="inq-name">Nome *</label>
+                  <input id="inq-name" type="text" required minlength="2" maxlength="120" placeholder="Nome do contacto">
+                </div>
+                <div class="form-field">
+                  <label for="inq-email">E-mail *</label>
+                  <input id="inq-email" type="email" required placeholder="contacto@email.pt">
+                </div>
+              </div>
+              <div class="row-2">
+                <div class="form-field">
+                  <label for="inq-phone">Telefone</label>
+                  <input id="inq-phone" type="tel" maxlength="40" placeholder="+351 9xx xxx xxx">
+                </div>
+                <div class="form-field">
+                  <label for="inq-plan">Plano / Casa</label>
+                  <input id="inq-plan" type="text" maxlength="120" placeholder="Ex.: full ou Villa do Pinhal">
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="inq-msg">Mensagem / Notas</label>
+                <textarea id="inq-msg" rows="2" maxlength="2000" placeholder="Detalhes recebidos por telefone ou WhatsApp..."></textarea>
+              </div>
+              <div class="action-group">
+                <button type="submit" class="btn btn-primary btn-sm">Guardar Pedido</button>
+                <button type="button" id="cancel-inquiry-btn" class="btn btn-secondary btn-sm">Fechar</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Data / Tipo</th>
+                  <th>Contacto</th>
+                  <th>Detalhes</th>
+                  <th>Estado</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="inquiries-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PROPERTIES -->
+      <section id="admin-panel-properties" class="app-panel" role="tabpanel">
+        <div class="split-grid">
+          <div class="panel-card">
+            <h2 id="property-form-title">Nova Moradia</h2>
+            <p class="card-sub">Adicione ou edite uma moradia e controle a visibilidade no site público.</p>
+            <div id="property-edit-banner" class="edit-banner" hidden>
+              <span id="property-edit-text">A editar moradia</span>
+              <button type="button" id="property-cancel-edit" class="btn-edit-ghost">Cancelar</button>
+            </div>
+            <form id="property-form" class="stack-form">
+              <div class="form-field">
+                <label for="p-name">Nome da moradia *</label>
+                <input id="p-name" type="text" required minlength="2" maxlength="120" placeholder="Ex.: Villa Atlântica">
+              </div>
+              <div class="row-2">
+                <div class="form-field">
+                  <label for="p-zone">Zona *</label>
+                  <select id="p-zone">
+                    <option value="aroeira">Aroeira</option>
+                    <option value="marisol">Marisol</option>
+                    <option value="caparica">Charneca &amp; Caparica</option>
+                    <option value="fonte_telha">Fonte da Telha</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="p-typo">Tipologia</label>
+                  <select id="p-typo">
+                    <option value="t2">T2</option>
+                    <option value="t3" selected>T3</option>
+                    <option value="t4">T4</option>
+                    <option value="t5">T5+</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row-2">
+                <div class="form-field">
+                  <label for="p-bedrooms">Quartos *</label>
+                  <input id="p-bedrooms" type="number" min="1" max="20" value="3" required>
+                </div>
+                <div class="form-field">
+                  <label for="p-guests">Hóspedes máx. *</label>
+                  <input id="p-guests" type="number" min="1" max="40" value="6" required>
+                </div>
+              </div>
+              <div class="row-2">
+                <div class="form-field">
+                  <label for="p-rate">Diária época alta (€) *</label>
+                  <input id="p-rate" type="number" min="0" step="1" value="250" required>
+                </div>
+                <div class="form-field">
+                  <label for="p-al">Licença AL</label>
+                  <input id="p-al" type="text" maxlength="60" placeholder="Ex.: 123456/AL">
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="p-owner">Proprietário associado</label>
+                <select id="p-owner">
+                  <option value="">— Nenhum por agora —</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="p-image">Imagem</label>
+                <select id="p-image">
+                  <option value="assets/images/villa-aroeira.svg">Ilustração Aroeira</option>
+                  <option value="assets/images/villa-marisol.svg">Ilustração Marisol</option>
+                  <option value="assets/images/villa-caparica.svg">Ilustração Caparica</option>
+                  <option value="assets/images/hero-villa.svg">Ilustração Hero Poente</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="p-desc">Descrição (PT) *</label>
+                <textarea id="p-desc" rows="3" required placeholder="Breve resumo da moradia..."></textarea>
+              </div>
+              <div class="check-row">
+                <label class="check-inline"><input id="p-pool" type="checkbox" checked> Piscina</label>
+                <label class="check-inline"><input id="p-garden" type="checkbox" checked> Jardim</label>
+                <label class="check-inline"><input id="p-published" type="checkbox"> Publicar no site</label>
+              </div>
+              <button type="submit" id="property-submit-btn" class="btn btn-primary btn-block">Guardar Moradia</button>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="toolbar">
+              <div>
+                <h2 style="margin:0">Portfólio Registado</h2>
+                <span class="cell-sub">Ative ou desative a visibilidade pública com 1 clique.</span>
+              </div>
+              <select id="properties-filter-zone" class="inline-select" aria-label="Filtrar moradias por zona">
+                <option value="all">Todas as zonas</option>
+                <option value="aroeira">Aroeira</option>
+                <option value="marisol">Marisol</option>
+                <option value="caparica">Charneca &amp; Caparica</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Moradia</th>
+                    <th>Proprietário</th>
+                    <th>Diária</th>
+                    <th>Site Público</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="properties-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: OPERATIONS (INSPECTIONS + CALENDAR) -->
+      <section id="admin-panel-operations" class="app-panel" role="tabpanel">
+        <div class="split-grid">
+          <div class="stack-gap">
+            <div class="panel-card">
+              <h2 id="insp-form-title">Registar Vistoria / Manutenção</h2>
+              <p class="card-sub">Fica logo visível no Portal do Proprietário da casa selecionada.</p>
+              <div id="insp-edit-banner" class="edit-banner" hidden>
+                <span id="insp-edit-text">A editar vistoria</span>
+                <button type="button" id="insp-cancel-edit" class="btn-edit-ghost">Cancelar</button>
+              </div>
+              <form id="inspection-form" class="stack-form">
+                <div class="form-field">
+                  <label for="i-property">Moradia *</label>
+                  <select id="i-property" required></select>
+                </div>
+                <div class="row-2">
+                  <div class="form-field">
+                    <label for="i-date">Data *</label>
+                    <input id="i-date" type="date" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="i-status">Estado</label>
+                    <select id="i-status">
+                      <option value="ok">Aprovado</option>
+                      <option value="done">Concluído</option>
+                      <option value="progress">Agendado</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="i-title">Título *</label>
+                  <input id="i-title" type="text" required maxlength="140" placeholder="Ex.: Revisão bomba de piscina">
+                </div>
+                <div class="form-field">
+                  <label for="i-desc">Descrição técnica *</label>
+                  <textarea id="i-desc" rows="2" required maxlength="2000" placeholder="Detalhes da visita, intervenções e estado geral..."></textarea>
+                </div>
+                <div class="row-2">
+                  <div class="form-field">
+                    <label for="i-cost">Custo (€)</label>
+                    <input id="i-cost" type="number" min="0" step="0.01" value="0">
+                  </div>
+                  <div class="form-field">
+                    <label for="i-photos">Nº de fotos (manual)</label>
+                    <input id="i-photos" type="number" min="0" max="500" value="0">
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="i-files">Carregar Fotos Reais (Storage Privado)</label>
+                  <input id="i-files" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+                  <span class="file-hint">JPEG, PNG ou WEBP · máx. 5 MB por foto (até 10 fotos). Só visíveis à equipa e ao proprietário da casa.</span>
+                </div>
+                <button type="submit" id="insp-submit-btn" class="btn btn-primary btn-block">Registar Vistoria</button>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <h2>Marcar no Calendário</h2>
+              <p class="card-sub">Registe uma reserva, dia de limpeza ou bloqueio de proprietário.</p>
+              <form id="calendar-form" class="stack-form">
+                <div class="form-field">
+                  <label for="cal-property">Moradia *</label>
+                  <select id="cal-property" required></select>
+                </div>
+                <div class="row-2">
+                  <div class="form-field">
+                    <label for="cal-start">Início *</label>
+                    <input id="cal-start" type="date" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="cal-end">Fim *</label>
+                    <input id="cal-end" type="date" required>
+                  </div>
+                </div>
+                <div class="row-2">
+                  <div class="form-field">
+                    <label for="cal-type">Tipo</label>
+                    <select id="cal-type">
+                      <option value="booked">Reservado (Hóspede)</option>
+                      <option value="clean">Limpeza / Troca</option>
+                      <option value="owner">Uso Próprio</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="cal-rate">Valor / noite (€)</label>
+                    <input id="cal-rate" type="number" min="0" step="0.01" value="0">
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="cal-notes">Nota (opcional)</label>
+                  <input id="cal-notes" type="text" maxlength="500" placeholder="Ex.: Reserva direta, Família Silva...">
+                </div>
+                <button type="submit" class="btn btn-sun btn-block">Guardar no Calendário</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="stack-gap">
+            <div class="panel-card">
+              <div class="toolbar">
+                <h2 style="margin:0">Vistorias &amp; Manutenções</h2>
+                <select id="insp-filter-property" class="inline-select" aria-label="Filtrar vistorias por moradia">
+                  <option value="all">Todas as moradias</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Data</th>
+                      <th>Moradia / Registo</th>
+                      <th>Custo</th>
+                      <th>Estado</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inspections-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="toolbar">
+                <h2 style="margin:0">Entradas de Calendário</h2>
+                <select id="cal-filter-property" class="inline-select" aria-label="Filtrar calendário por moradia">
+                  <option value="all">Todas as moradias</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Data</th>
+                      <th>Moradia</th>
+                      <th>Tipo</th>
+                      <th>Valor</th>
+                      <th>Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody id="calendar-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- TAB 5: DIGITAL WELCOME GUIDES & QR CODE -->
+      <section id="admin-panel-guides" class="app-panel" role="tabpanel">
+        <div class="split-grid guides-layout">
+          <div class="panel-card">
+            <h2>Guia Digital da Casa</h2>
+            <p class="card-sub">Edite Wi-Fi, horários e instruções de cada moradia. O código protege o acesso contra bots.</p>
+            <form id="guide-form" class="stack-form">
+              <div class="form-field">
+                <label for="g-property">Moradia *</label>
+                <select id="g-property" required></select>
+              </div>
+              <div class="form-field">
+                <label for="g-code">Código de Acesso *</label>
+                <div class="input-with-action">
+                  <input id="g-code" type="text" required pattern="[A-Z0-9]{6,24}" maxlength="24" style="text-transform:uppercase;font-weight:700;letter-spacing:0.08em">
+                  <button type="button" id="g-rotate-code" class="btn btn-secondary btn-sm">Rodar Código</button>
+                </div>
+              </div>
+              <div class="row-2">
+                <div class="form-field">
+                  <label for="g-wifi-ssid">Rede Wi-Fi *</label>
+                  <input id="g-wifi-ssid" type="text" required maxlength="80">
+                </div>
+                <div class="form-field">
+                  <label for="g-wifi-pass">Password Wi-Fi *</label>
+                  <input id="g-wifi-pass" type="text" required minlength="4" maxlength="100">
+                </div>
+              </div>
+              <div class="row-2">
+                <div class="form-field">
+                  <label for="g-checkin">Check-in</label>
+                  <input id="g-checkin" type="text" maxlength="20" value="16:00">
+                </div>
+                <div class="form-field">
+                  <label for="g-checkout">Check-out</label>
+                  <input id="g-checkout" type="text" maxlength="20" value="11:00">
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="g-phone">Telefone / WhatsApp de Apoio</label>
+                <input id="g-phone" type="tel" maxlength="40" value="+351 910 000 000">
+              </div>
+              <div class="form-field">
+                <label for="g-notes-pt">Instruções da Casa (PT) *</label>
+                <textarea id="g-notes-pt" rows="5" required maxlength="4000"></textarea>
+              </div>
+              <div class="form-field">
+                <label for="g-notes-en">House Instructions (EN) *</label>
+                <textarea id="g-notes-en" rows="5" required maxlength="4000"></textarea>
+              </div>
+              <div class="check-row">
+                <label class="check-inline"><input id="g-active" type="checkbox" checked> Guia ativo para hóspedes</label>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Guardar Guia Digital</button>
+            </form>
+          </div>
+
+          <div class="panel-card qr-card-wrap">
+            <h2 class="no-print">Cartão QR para Moldura</h2>
+            <p class="card-sub no-print">Imprima em papel mate e coloque numa moldura na sala da moradia.</p>
+            <div class="qr-preview-card">
+              <span class="qr-brand-kicker">Poente · Costa de Almada</span>
+              <h3 id="qr-villa-name" style="margin:0;font-size:1.65rem">—</h3>
+              <p class="cell-sub" style="margin:0;max-width:28ch">Digitalize para Wi-Fi, manual da casa e sugestões locais</p>
+              <div id="qr-svg-box" class="qr-svg-box"></div>
+              <div id="qr-code-pill" class="qr-code-pill">—</div>
+              <div id="qr-url-caption" class="qr-url-caption">—</div>
+              <div class="action-group qr-actions-bar" style="justify-content:center;margin-top:0.5rem">
+                <a id="qr-open-link" href="guia.html" target="_blank" rel="noopener noreferrer" class="btn btn-sun btn-sm">Abrir Guia</a>
+                <button type="button" id="qr-copy-link" class="btn btn-secondary btn-sm">Copiar Link</button>
+                <button type="button" id="qr-print-btn" class="btn btn-primary btn-sm">Imprimir Cartão</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Inspection Photo Gallery Modal -->
+  <div id="gallery-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-dialog gallery-modal-card" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+      <button type="button" id="gallery-close" class="modal-close" aria-label="Fechar">×</button>
+      <h2 id="gallery-title" style="margin-top:0">Fotos da Vistoria</h2>
+      <p class="card-sub">Links privados assinados (validade de 1 hora · Storage RLS ativo).</p>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div id="pw-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-dialog pw-modal-card" role="dialog" aria-modal="true" aria-labelledby="pw-modal-title">
+      <button type="button" id="pw-modal-close" class="modal-close" aria-label="Fechar">×</button>
+      <h2 id="pw-modal-title" style="margin-top:0">Alterar Palavra-passe</h2>
+      <p class="card-sub">Escolha uma palavra-passe forte com pelo menos 10 caracteres.</p>
+      <div id="pw-alert" class="auth-alert is-error" hidden></div>
+      <form id="pw-form" class="stack-form">
+        <div class="form-field">
+          <label for="pw-new">Nova palavra-passe *</label>
+          <input id="pw-new" type="password" required minlength="10" autocomplete="new-password" placeholder="Mínimo 10 caracteres">
+        </div>
+        <div class="form-field">
+          <label for="pw-confirm">Confirmar palavra-passe *</label>
+          <input id="pw-confirm" type="password" required minlength="10" autocomplete="new-password" placeholder="Repita a palavra-passe">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Atualizar Password</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="admin-toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

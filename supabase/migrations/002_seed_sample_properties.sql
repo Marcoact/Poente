@@ -1,0 +1,86 @@
+-- ==========================================================================
+-- POENTE — Migration 002: Sample Published Properties
+-- ==========================================================================
+
+insert into public.properties (
+  slug,
+  name,
+  zone,
+  location_label_pt,
+  location_label_en,
+  typology,
+  bedrooms,
+  max_guests,
+  nightly_rate_eur,
+  has_pool,
+  has_garden,
+  image_url,
+  description_pt,
+  description_en,
+  amenities_pt,
+  amenities_en,
+  is_published,
+  is_sample
+)
+values
+  (
+    'villa-pinhal',
+    'Villa do Pinhal',
+    'aroeira',
+    'Herdade da Aroeira',
+    'Herdade da Aroeira',
+    't4',
+    4,
+    8,
+    310.00,
+    true,
+    true,
+    'assets/images/villa-aroeira.svg',
+    'Moradia contemporânea rodeada por pinheiros-mansos, com piscina aquecida, zona de barbecue e terraço virado a poente. A 5 minutos dos campos de golfe e a 10 minutos da praia da Fonte da Telha.',
+    'Contemporary villa surrounded by umbrella stone pines, featuring a heated pool, barbecue lounge, and west-facing terrace. 5 minutes from the golf courses and 10 minutes from Fonte da Telha beach.',
+    array['Piscina privativa', 'Jardim 600 m²', 'AC em todos os quartos', 'Estacionamento para 3 carros', 'Wi-Fi fibra 500 Mb', 'Kit praia e pranchas'],
+    array['Private pool', '600 m² garden', 'AC in all bedrooms', 'Parking for 3 cars', '500 Mb fiber Wi-Fi', 'Beach & surf gear'],
+    true,
+    true
+  ),
+  (
+    'casa-luz',
+    'Casa da Luz',
+    'marisol',
+    'Marisol',
+    'Marisol',
+    't3',
+    3,
+    6,
+    235.00,
+    true,
+    true,
+    'assets/images/villa-marisol.svg',
+    'Arquitetura luminosa de linhas simples com portadas do chão ao tecto abertas para a pérgola de madeira e piscina. Ideal para famílias e estadias de média duração com espaço dedicado de teletrabalho.',
+    'Sun-filled minimalist home with floor-to-ceiling sliding doors opening onto a timber pergola and pool. Ideal for families and mid-term stays with a dedicated remote-work desk.',
+    array['Piscina e deck em madeira', 'Escritório dedicado', 'Cozinha equipada', 'Lareira para inverno', 'Bicicletas disponíveis', 'Cabaz Margem Sul'],
+    array['Pool & wooden deck', 'Dedicated workspace', 'Full kitchen', 'Winter fireplace', 'Bicycles available', 'Local welcome basket'],
+    true,
+    true
+  ),
+  (
+    'terraco-dunas',
+    'Terraço das Dunas',
+    'caparica',
+    'Charneca · Fonte da Telha',
+    'Charneca · Fonte da Telha',
+    't3',
+    3,
+    6,
+    265.00,
+    false,
+    true,
+    'assets/images/villa-caparica.svg',
+    'Refúgio costeiro elevado com vista desafogada para o pinhal e pores-do-sol atlânticos. Pensada para surfistas, famílias e casais que procuram tranquilidade a poucos minutos da areia.',
+    'Elevated coastal retreat with open views over the pine forest and Atlantic sunsets. Designed for surfers, families, and couples seeking calm minutes from the sand.',
+    array['Terraço panorâmico', 'Chuveiro exterior quente', 'Suporte para pranchas', 'Jantar exterior p/ 8', 'AC e aquecimento', 'Check-in presencial'],
+    array['Panoramic terrace', 'Warm outdoor shower', 'Surfboard rack', 'Outdoor dining for 8', 'AC & heating', 'In-person check-in'],
+    true,
+    true
+  )
+on conflict (slug) do nothing;

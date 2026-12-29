@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poente — Reservar Moradia Diretamente | Aroeira, Marisol &amp; Caparica</title>
+  <meta name="description" content="Reserve diretamente moradias de férias com piscina e jardim na Herdade da Aroeira, Marisol e Charneca de Caparica. Disponibilidade em tempo real e sem comissões de plataformas.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css?v=20261229c">
+  <link rel="stylesheet" href="css/styles.css?v=20261229c">
+  <link rel="stylesheet" href="css/responsive.css?v=20261229c">
+  <link rel="stylesheet" href="css/app-panels.css?v=20261229c">
+  <link rel="stylesheet" href="css/booking.css?v=20261229c">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="js/supabase-config.js?v=20261229c"></script>
+  <script defer src="js/reservar.js?v=20261229c"></script>
+</head>
+<body class="booking-body">
+  <header class="panel-header">
+    <div class="container panel-header-inner">
+      <a href="reservar.html" class="brand" aria-label="Poente — Reservar Estadia">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#122C38"/>
+          <path d="M18 37a14 14 0 0 1 28 0z" fill="#A86839"/>
+          <path d="M12 41.5c5-2.6 10-2.6 15 0s10 2.6 15 0 7-2 10-1" fill="none" stroke="#F7F4EE" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M16 48.5c4.2-2.1 8.4-2.1 12.6 0s8.4 2.1 12.6 0 4.4-1.2 6.8-.5" fill="none" stroke="#F7F4EE" stroke-width="2.4" stroke-linecap="round" opacity="0.72"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Poente</span>
+          <span class="brand-sub" id="bk-brand-sub">Coleção de Casas</span>
+        </span>
+      </a>
+
+      <div class="audience-switch" role="navigation" aria-label="Escolher objetivo">
+        <a href="index.html" class="audience-tab" id="bk-switch-owners">Gerir a Minha Casa</a>
+        <a href="reservar.html" class="audience-tab is-active" aria-current="page" id="bk-switch-guests">Reservar Estadia</a>
+      </div>
+
+      <div class="panel-header-right">
+        <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn is-active" data-blang="pt" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-blang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" id="open-lookup-btn" class="btn btn-secondary btn-sm">A Minha Reserva</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATALOG VIEW -->
+  <div id="catalog-view">
+    <section class="book-search-band">
+      <div class="container">
+        <div class="book-search-head">
+          <div>
+            <span class="eyebrow" id="bk-eyebrow">Reserva Direta · Sem Comissões</span>
+            <h1 id="bk-title">Escolha a sua casa na Costa de Almada</h1>
+            <p id="bk-sub">Disponibilidade real ligada diretamente ao calendário de cada moradia na Aroeira, Marisol e Charneca de Caparica.</p>
+          </div>
+        </div>
+
+        <form id="search-form" class="search-bar">
+          <div class="search-cell">
+            <label for="s-zone" id="lbl-s-zone">Zona</label>
+            <select id="s-zone">
+              <option value="all">Todas as zonas</option>
+              <option value="aroeira">Herdade da Aroeira</option>
+              <option value="marisol">Marisol</option>
+              <option value="caparica">Charneca &amp; Caparica</option>
+            </select>
+          </div>
+          <div class="search-cell">
+            <label for="s-checkin" id="lbl-s-in">Check-in</label>
+            <input id="s-checkin" type="date">
+          </div>
+          <div class="search-cell">
+            <label for="s-checkout" id="lbl-s-out">Check-out</label>
+            <input id="s-checkout" type="date">
+          </div>
+          <div class="search-cell">
+            <label for="s-guests" id="lbl-s-guests">Hóspedes</label>
+            <select id="s-guests">
+              <option value="1">1+</option>
+              <option value="2" selected>2+</option>
+              <option value="4">4+</option>
+              <option value="6">6+</option>
+              <option value="8">8+</option>
+              <option value="10">10</option>
+            </select>
+          </div>
+          <div class="search-action-cell">
+            <button type="submit" class="btn btn-primary" id="btn-s-search">Ver Disponibilidade</button>
+          </div>
+        </form>
+
+        <div class="book-filters-row">
+          <div class="book-chips">
+            <button type="button" class="book-chip" data-bfilter="pool" aria-pressed="false" id="chip-pool">Com Piscina</button>
+            <button type="button" class="book-chip" data-bfilter="garden" aria-pressed="false" id="chip-garden">Com Jardim</button>
+            <button type="button" class="book-chip" data-bfilter="avail_only" aria-pressed="false" id="chip-avail">Só Disponíveis</button>
+          </div>
+          <div class="book-results-meta">
+            <span id="results-count">A carregar moradias...</span>
+            <select id="s-sort" class="inline-select" aria-label="Ordenar">
+              <option value="featured">Recomendadas</option>
+              <option value="price_asc">Preço: menor → maior</option>
+              <option value="price_desc">Preço: maior → menor</option>
+              <option value="guests_desc">Maior capacidade</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="book-trust-strip">
+          <div class="book-trust-item">
+            <span class="book-trust-dot" aria-hidden="true"></span>
+            <div>
+              <strong id="bt-1-t">Melhor Preço Direto</strong>
+              <span id="bt-1-s">Sem comissões extra de plataformas</span>
+            </div>
+          </div>
+          <div class="book-trust-item">
+            <span class="book-trust-dot" aria-hidden="true"></span>
+            <div>
+              <strong id="bt-2-t">Receção Presencial</strong>
+              <span id="bt-2-s">Equipa familiar local a 10 min de casa</span>
+            </div>
+          </div>
+          <div class="book-trust-item">
+            <span class="book-trust-dot" aria-hidden="true"></span>
+            <div>
+              <strong id="bt-3-t">Limpeza Hoteleira &amp; Guia QR</strong>
+              <span id="bt-3-s">Wi-Fi, praias secretas e dicas locais</span>
+            </div>
+          </div>
+          <div class="book-trust-item">
+            <span class="book-trust-dot" aria-hidden="true"></span>
+            <div>
+              <strong id="bt-4-t">Cancelamento Flexível</strong>
+              <span id="bt-4-s">Gratuito até 14 dias antes do check-in</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="book-catalog-main">
+      <div class="container">
+        <div id="catalog-grid" class="book-grid"></div>
+      </div>
+    </main>
+
+    <!-- Guest Experiences Band -->
+    <section class="book-secondary-band">
+      <div class="container">
+        <div class="section-head left" style="margin-bottom:1.75rem">
+          <span class="eyebrow" id="be-eyebrow">Concierge na Costa</span>
+          <h2 id="be-title">Experiências que organizamos durante a sua estadia</h2>
+          <p class="section-lead" id="be-lead">Basta indicar nos pedidos especiais ao reservar — tratamos de tudo com parceiros locais de confiança.</p>
+        </div>
+        <div class="experiences-grid">
+          <div class="exp-card">
+            <h4 id="be-1-t">Surf na Fonte da Telha</h4>
+            <p id="be-1-d">Aulas privadas para famílias ou iniciantes, aluguer de pranchas e acompanhamento na costa.</p>
+          </div>
+          <div class="exp-card">
+            <h4 id="be-2-t">Golfe na Aroeira</h4>
+            <p id="be-2-d">Marcação de tee times nos dois campos de 18 buracos e aluguer de tacos a 5 minutos.</p>
+          </div>
+          <div class="exp-card">
+            <h4 id="be-3-t">Chef Privado &amp; BBQ</h4>
+            <p id="be-3-d">Peixe fresco grelhado, cataplana ou jantar de verão servido junto à piscina da moradia.</p>
+          </div>
+          <div class="exp-card">
+            <h4 id="be-4-t">Cabaz Península de Setúbal</h4>
+            <p id="be-4-d">Vinho regional, queijo de Azeitão, pão quente e guia digital das praias mais tranquilas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guest FAQ Band -->
+    <section class="book-faq-band">
+      <div class="container">
+        <div class="section-head left" style="margin-bottom:0">
+          <span class="eyebrow" id="bf-eyebrow">Antes de Reservar</span>
+          <h2 id="bf-title">Dúvidas frequentes dos hóspedes</h2>
+        </div>
+        <div class="book-faq-grid">
+          <article class="book-faq-card">
+            <h3 id="bf-1-q">Como funciona a confirmação e o pagamento?</h3>
+            <p id="bf-1-a">Ao confirmar a reserva, as datas ficam bloqueadas de imediato no calendário e recebe o código PNT-XXXXXX. Não há cobrança automática no cartão — a nossa equipa envia confirmação e dados de transferência ou MB WAY no próprio dia.</p>
+          </article>
+          <article class="book-faq-card">
+            <h3 id="bf-2-q">O check-in é presencial?</h3>
+            <p id="bf-2-a">Sim. Vivemos na Marisol e Aroeira, por isso recebemos os hóspedes pessoalmente a partir das 16h00 (com opção de caixa de chaves para chegadas tardias) e ficamos disponíveis 24/7 por WhatsApp.</p>
+          </article>
+          <article class="book-faq-card">
+            <h3 id="bf-3-q">O que está incluído na moradia?</h3>
+            <p id="bf-3-a">Roupa de cama e banho de qualidade hoteleira, toalhas de piscina, Wi-Fi de alta velocidade, manutenção regular da piscina/jardim e acesso ao Guia Digital Poente da casa.</p>
+          </article>
+          <article class="book-faq-card">
+            <h3 id="bf-4-q">Como funciona a Taxa Turística e o cancelamento?</h3>
+            <p id="bf-4-a">A Taxa Turística Municipal de Almada (2 €/hóspede/noite, até 7 noites) é calculada com total transparência antes de reservar. O cancelamento é gratuito até 14 dias antes do check-in.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VILLA DETAIL & CHECKOUT VIEW -->
+  <main id="detail-view" class="book-catalog-main is-hidden">
+    <div class="container">
+      <div class="detail-back-row">
+        <button type="button" id="back-to-catalog" class="btn btn-secondary btn-sm">← Todas as moradias</button>
+        <span id="detail-al-badge" class="badge badge-ocean">Reserva Direta Poente</span>
+      </div>
+
+      <div class="detail-layout">
+        <div class="detail-main">
+          <div class="detail-hero-img">
+            <img id="d-img" src="assets/images/villa-aroeira.svg" alt="">
+          </div>
+
+          <section class="detail-block">
+            <span id="d-zone" class="villa-zone"></span>
+            <h1 id="d-name">—</h1>
+            <div id="d-specs" class="detail-specs-strip"></div>
+            <p id="d-desc" style="margin:0;color:var(--ink-muted)"></p>
+          </section>
+
+          <section class="detail-block">
+            <h2 id="lbl-d-amenities">Comodidades incluídas</h2>
+            <div id="d-amenities" class="amenities-grid"></div>
+          </section>
+
+          <section class="detail-block">
+            <div class="cal-months-header">
+              <div>
+                <h2 id="lbl-d-calendar" style="margin:0">Disponibilidade em tempo real</h2>
+                <span class="cell-sub" id="lbl-d-cal-sub">Clique numa data livre para check-in e noutra para check-out (mínimo 2 noites).</span>
+              </div>
+              <div class="action-group">
+                <button type="button" id="bcal-prev" class="btn btn-secondary btn-sm" aria-label="Mês anterior">‹</button>
+                <button type="button" id="bcal-next" class="btn btn-secondary btn-sm" aria-label="Mês seguinte">›</button>
+              </div>
+            </div>
+
+            <div class="cal-two-months">
+              <div class="cal-month-box">
+                <div id="bcal-m1-title" class="cal-month-title"></div>
+                <div id="bcal-m1-grid" class="bcal-grid"></div>
+              </div>
+              <div class="cal-month-box">
+                <div id="bcal-m2-title" class="cal-month-title"></div>
+                <div id="bcal-m2-grid" class="bcal-grid"></div>
+              </div>
+            </div>
+
+            <div class="cal-legend-row">
+              <div class="action-group">
+                <span><strong style="color:var(--ocean-deep)">■</strong> <span id="leg-selected">Selecionado</span></span>
+                <span><span style="text-decoration:line-through">15</span> <span id="leg-busy">Indisponível</span></span>
+              </div>
+              <button type="button" id="bcal-clear" class="btn-edit-ghost">Limpar datas</button>
+            </div>
+          </section>
+
+          <section class="detail-block">
+            <h2 id="lbl-d-rules">Condições da estadia</h2>
+            <div class="rules-grid">
+              <div class="rule-box">
+                <span id="r-in-lbl">Check-in</span>
+                <strong id="r-in-val">A partir das 16h00 (presencial)</strong>
+              </div>
+              <div class="rule-box">
+                <span id="r-out-lbl">Check-out</span>
+                <strong id="r-out-val">Até às 11h00</strong>
+              </div>
+              <div class="rule-box">
+                <span id="r-min-lbl">Estadia mínima</span>
+                <strong id="r-min-val">2 noites</strong>
+              </div>
+              <div class="rule-box">
+                <span id="r-cancel-lbl">Cancelamento</span>
+                <strong id="r-cancel-val">Gratuito até 14 dias antes</strong>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sticky Reservation Card -->
+        <aside class="checkout-card">
+          <div class="checkout-top">
+            <div class="checkout-rate">
+              <strong id="c-rate">0 €</strong>
+              <span id="c-rate-unit">/ noite</span>
+            </div>
+            <span id="c-avail-pill" class="badge badge-pine">Disponível</span>
+          </div>
+
+          <div id="checkout-alert" class="auth-alert is-error" hidden></div>
+
+          <form id="booking-form" class="stack-form">
+            <div class="sr-only" aria-hidden="true">
+              <label for="b-website">Website</label>
+              <input id="b-website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="date-pair-box">
+              <div class="date-pair-cell">
+                <label for="b-checkin" id="lbl-b-in">Check-in</label>
+                <input id="b-checkin" type="date" required>
+              </div>
+              <div class="date-pair-cell">
+                <label for="b-checkout" id="lbl-b-out">Check-out</label>
+                <input id="b-checkout" type="date" required>
+              </div>
+            </div>
+
+            <div class="guests-stepper">
+              <div class="guests-stepper-label">
+                <span id="lbl-b-guests">Hóspedes</span>
+                <strong id="b-guests-label">2 hóspedes</strong>
+              </div>
+              <div class="stepper-btns">
+                <button type="button" id="g-minus" class="step-circle" aria-label="Menos hóspedes">−</button>
+                <button type="button" id="g-plus" class="step-circle" aria-label="Mais hóspedes">+</button>
+              </div>
+            </div>
+
+            <div id="price-breakdown" class="price-breakdown" hidden>
+              <div class="pb-row">
+                <span id="pb-nights-lbl">—</span>
+                <strong id="pb-subtotal">—</strong>
+              </div>
+              <div class="pb-row">
+                <span id="pb-clean-lbl">Taxa de limpeza</span>
+                <strong id="pb-clean">—</strong>
+              </div>
+              <div class="pb-row">
+                <span id="pb-tax-lbl">Taxa Turística de Almada</span>
+                <strong id="pb-tax">—</strong>
+              </div>
+              <div class="pb-row pb-total">
+                <span id="pb-total-lbl">Total</span>
+                <strong id="pb-total">—</strong>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="b-name" id="lbl-b-name">Nome completo *</label>
+              <input id="b-name" type="text" required minlength="2" maxlength="120" placeholder="Ex.: Sofia Almeida">
+            </div>
+            <div class="form-field">
+              <label for="b-email" id="lbl-b-email">E-mail *</label>
+              <input id="b-email" type="email" required placeholder="sofia@email.pt">
+            </div>
+            <div class="form-field">
+              <label for="b-phone" id="lbl-b-phone">Telefone / WhatsApp *</label>
+              <input id="b-phone" type="tel" required minlength="6" maxlength="40" placeholder="+351 9xx xxx xxx">
+            </div>
+            <div class="form-field">
+              <label for="b-requests" id="lbl-b-req">Pedidos especiais (opcional)</label>
+              <textarea id="b-requests" rows="2" maxlength="1500" placeholder="Hora de chegada, berço, aulas de surf..."></textarea>
+            </div>
+
+            <button type="submit" id="b-submit" class="btn btn-sun btn-lg btn-block">Confirmar Reserva Direta</button>
+            <p class="checkout-note" id="lbl-b-note">As datas ficam bloqueadas de imediato. Sem cobrança automática — a equipa Poente envia confirmação e dados de pagamento.</p>
+          </form>
+
+          <!-- Instant Confirmation Receipt -->
+          <div id="booking-receipt" class="receipt-box is-hidden">
+            <span class="badge badge-pine" id="rcp-badge">Datas Bloqueadas</span>
+            <h2 id="rcp-title" style="margin:0.5rem 0 0">Reserva Registada</h2>
+            <div id="rcp-code" class="receipt-code">PNT-000000</div>
+            <div id="rcp-rows" class="receipt-rows"></div>
+            <div class="stack-form">
+              <button type="button" id="rcp-copy" class="btn btn-secondary btn-sm btn-block">Copiar Código</button>
+              <a id="rcp-wa" href="https://wa.me/351910000000" target="_blank" rel="noopener noreferrer" class="btn btn-sun btn-sm btn-block">Confirmar por WhatsApp</a>
+              <button type="button" id="rcp-new" class="btn btn-ghost btn-sm btn-block">Fazer outra reserva</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Guest Booking Lookup Modal ("A Minha Reserva") -->
+  <div id="lookup-modal" class="modal-overlay" aria-hidden="true">
+    <div class="modal-dialog pw-modal-card" role="dialog" aria-modal="true" aria-labelledby="lookup-title">
+      <button type="button" id="lookup-close" class="modal-close" aria-label="Fechar">×</button>
+      <h2 id="lookup-title" style="margin-top:0">Consultar a Minha Reserva</h2>
+      <p class="card-sub" id="lookup-sub">Introduza o código da reserva (ex.: PNT-DEMO01) e o e-mail utilizado.</p>
+      <div id="lookup-alert" class="auth-alert is-error" hidden></div>
+      <form id="lookup-form" class="stack-form">
+        <div class="form-field">
+          <label for="lk-code">Código da Reserva *</label>
+          <input id="lk-code" type="text" required placeholder="PNT-DEMO01" style="text-transform:uppercase;font-weight:700;letter-spacing:0.08em">
+        </div>
+        <div class="form-field">
+          <label for="lk-email">E-mail da Reserva *</label>
+          <input id="lk-email" type="email" required placeholder="sofia.almeida@example.pt">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="lk-submit">Consultar Reserva</button>
+      </form>
+      <div id="lookup-result" class="receipt-box is-hidden" style="margin-top:1rem"></div>
+    </div>
+  </div>
+
+  <!-- Quiet Owner Cross-Link Banner & Guest Footer -->
+  <section class="book-owner-banner">
+    <div class="container book-owner-banner-inner">
+      <div>
+        <h2 id="bo-title">Tem uma moradia na Aroeira, Marisol ou Caparica?</h2>
+        <p id="bo-sub">Tratamos de toda a gestão, hóspedes, limpezas, piscina e Home Care com transparência total e presença local.</p>
+      </div>
+      <a href="index.html" class="btn btn-light" id="bo-cta">Gerir a Minha Casa →</a>
+    </div>
+  </section>
+
+  <footer class="book-footer">
+    <div class="container book-footer-inner">
+      <span>© 2026 Poente · Costa de Almada</span>
+      <div class="book-footer-links">
+        <a href="https://wa.me/351910000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="mailto:ola@poente.pt">ola@poente.pt</a>
+        <a href="index.html" id="bf-owner-link">Para Proprietários</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="book-toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

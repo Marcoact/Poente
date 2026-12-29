@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /portal.html
+Disallow: /extrato.html
+Disallow: /guia.html
+Disallow: /supabase/
+Disallow: /server.js
+Disallow: /README.md
+Disallow: /netlify.toml

@@ -1,0 +1,882 @@
+/* ==========================================================================
+   POENTE — Direct Booking Engine (Airbnb / Silent Living Editorial Aesthetic)
+   Zero overflow guarantees: minmax(0, 1fr) + min-width: 0 + width: 100%.
+   ========================================================================== */
+
+.booking-body {
+  min-height: 100vh;
+  background: var(--bg-sand);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Search & Filter Hero Strip */
+.book-search-band {
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border);
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.book-search-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.book-search-head h1 {
+  font-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.65rem);
+  margin: 0.25rem 0 0;
+}
+
+.book-search-head p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin: 0.35rem 0 0;
+  max-width: 56ch;
+}
+
+/* Architectural Search Bar (Airbnb-inspired, hairline grid) */
+.search-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
+  background: var(--bg-sand);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.search-cell {
+  padding: 0.78rem 1rem;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.search-cell label {
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.search-cell select,
+.search-cell input {
+  border: 0;
+  background: transparent;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ocean-deep);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  padding: 0.1rem 0;
+  outline: none;
+}
+
+.search-action-cell {
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-sand);
+}
+
+.book-filters-row {
+  margin-top: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.book-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.book-chip {
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-white);
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: all var(--t-fast);
+}
+
+.book-chip:hover {
+  border-color: var(--ocean-deep);
+  color: var(--ocean-deep);
+}
+
+.book-chip.is-active {
+  background: var(--ocean-deep);
+  border-color: var(--ocean-deep);
+  color: var(--bg-white);
+}
+
+.book-results-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+}
+
+/* Catalog Grid */
+.book-catalog-main {
+  flex: 1;
+  padding-block: clamp(2rem, 4vw, 3.25rem);
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.villa-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--t-fast), box-shadow var(--t-med), transform var(--t-med);
+}
+
+.villa-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.villa-card.is-unavailable {
+  opacity: 0.72;
+}
+
+.villa-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--ocean-deep);
+  overflow: hidden;
+}
+
+.villa-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms var(--ease);
+}
+
+.villa-card:hover .villa-media img {
+  transform: scale(1.03);
+}
+
+.villa-avail-tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--pine-muted);
+  border: 1px solid rgba(62, 86, 72, 0.2);
+}
+
+.villa-avail-tag.is-busy {
+  background: rgba(18, 44, 56, 0.88);
+  color: var(--bg-sand);
+  border-color: transparent;
+}
+
+.villa-body {
+  padding: 1.3rem 1.4rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex-grow: 1;
+}
+
+.villa-zone {
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sun-gold-dark);
+}
+
+.villa-body h2 {
+  font-size: 1.32rem;
+  margin: 0;
+}
+
+.villa-specs {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.villa-desc-short {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin: 0.2rem 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.villa-foot {
+  margin-top: auto;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.villa-price strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--ocean-deep);
+}
+
+.villa-price span {
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Villa Detail + Interactive 2-Month Calendar + Sticky Checkout Card
+   -------------------------------------------------------------------------- */
+.detail-back-row {
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 420px);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.detail-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+  min-width: 0;
+}
+
+.detail-hero-img {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 16 / 10;
+  background: var(--ocean-deep);
+}
+
+.detail-hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-block {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.4rem, 2.5vw, 1.85rem);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.detail-block h1 {
+  font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.4rem);
+  margin: 0.35rem 0 0.5rem;
+}
+
+.detail-block h2 {
+  font-size: 1.32rem;
+  margin: 0 0 0.35rem;
+}
+
+.detail-specs-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  padding-block: 0.85rem;
+  margin-block: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ocean-deep);
+}
+
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1.25rem;
+  margin-top: 0.85rem;
+}
+
+.amenity-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.amenity-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sun-gold);
+  flex-shrink: 0;
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+
+.rule-box {
+  background: var(--bg-sand);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+}
+
+.rule-box span {
+  display: block;
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.rule-box strong {
+  font-size: 0.92rem;
+  color: var(--ocean-deep);
+}
+
+/* Interactive 2-Month Availability Calendar */
+.cal-months-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.cal-two-months {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.cal-month-box {
+  min-width: 0;
+}
+
+.cal-month-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ocean-deep);
+  text-align: center;
+  margin-bottom: 0.65rem;
+}
+
+.bcal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.bcal-dow {
+  text-align: center;
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  padding-bottom: 0.35rem;
+}
+
+.bcal-cell {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ocean-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.bcal-cell.is-empty {
+  pointer-events: none;
+}
+
+.bcal-cell.is-selectable:hover {
+  border-color: var(--ocean-deep);
+  background: var(--bg-sand);
+}
+
+.bcal-cell.is-disabled {
+  color: var(--ink-light);
+  text-decoration: line-through;
+  background: var(--bg-sand);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bcal-cell.is-in-range {
+  background: var(--sun-soft);
+  color: var(--ocean-deep);
+}
+
+.bcal-cell.is-edge {
+  background: var(--ocean-deep);
+  color: var(--bg-white);
+  border-color: var(--ocean-deep);
+}
+
+.cal-legend-row {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+}
+
+/* Sticky Booking Checkout Card */
+.checkout-card {
+  position: sticky;
+  top: calc(var(--header-h) + 1.25rem);
+  background: var(--bg-white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.6rem;
+  box-shadow: var(--shadow-md);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.checkout-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.checkout-rate strong {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--ocean-deep);
+}
+
+.checkout-rate span {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.date-pair-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.date-pair-cell {
+  padding: 0.6rem 0.75rem;
+  min-width: 0;
+}
+
+.date-pair-cell:first-child {
+  border-right: 1px solid var(--border-strong);
+}
+
+.date-pair-cell label {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.15rem;
+}
+
+.date-pair-cell input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ocean-deep);
+  outline: none;
+}
+
+.guests-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.guests-stepper-label span {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.guests-stepper-label strong {
+  font-size: 0.88rem;
+  color: var(--ocean-deep);
+}
+
+.stepper-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-sand);
+  color: var(--ocean-deep);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-circle:hover:not(:disabled) {
+  border-color: var(--ocean-deep);
+  background: var(--bg-white);
+}
+
+.step-circle:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Price Breakdown */
+.price-breakdown {
+  background: var(--bg-sand);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1.05rem;
+  margin-bottom: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+  font-size: 0.84rem;
+}
+
+.pb-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.pb-row strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pb-total {
+  padding-top: 0.6rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--border-strong);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ocean-deep);
+}
+
+.pb-total strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--ocean-deep);
+}
+
+.checkout-note {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  text-align: center;
+  margin: 0.75rem 0 0;
+  line-height: 1.45;
+}
+
+/* Confirmation Receipt */
+.receipt-box {
+  background: var(--bg-sand);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.receipt-code {
+  display: inline-block;
+  margin: 0.65rem 0 0.9rem;
+  padding: 0.45rem 1.1rem;
+  border-top: 1px solid var(--ocean-deep);
+  border-bottom: 1px solid var(--ocean-deep);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ocean-deep);
+}
+
+.receipt-rows {
+  text-align: left;
+  font-size: 0.83rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.receipt-rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Guest Hospitality Trust Strip & Sections */
+.book-trust-strip {
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.book-trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.book-trust-item strong {
+  display: block;
+  color: var(--ocean-deep);
+  font-size: 0.82rem;
+  margin-bottom: 0.1rem;
+}
+
+.book-trust-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sun-gold);
+  margin-top: 0.38rem;
+  flex-shrink: 0;
+}
+
+.book-secondary-band {
+  background: var(--bg-white);
+  border-top: 1px solid var(--border);
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+
+.book-faq-band {
+  background: var(--bg-dune);
+  border-top: 1px solid var(--border);
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+
+.book-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.book-faq-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.45rem;
+}
+
+.book-faq-card h3 {
+  font-size: 1.06rem;
+  margin: 0 0 0.45rem;
+}
+
+.book-faq-card p {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.book-owner-banner {
+  background: var(--ocean-deep);
+  color: var(--bg-sand);
+  padding-block: 2.25rem;
+}
+
+.book-owner-banner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.book-owner-banner h2 {
+  color: var(--bg-white);
+  font-size: 1.45rem;
+  margin: 0 0 0.25rem;
+}
+
+.book-owner-banner p {
+  color: rgba(247, 244, 238, 0.78);
+  font-size: 0.88rem;
+  margin: 0;
+  max-width: 58ch;
+}
+
+.book-footer {
+  background: var(--ocean-darker);
+  color: rgba(247, 244, 238, 0.72);
+  padding-block: 1.5rem;
+  font-size: 0.8rem;
+}
+
+.book-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.book-footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.book-footer-links a:hover {
+  color: var(--bg-white);
+}
+
+/* Responsive */
+@media (max-width: 1060px) {
+  .book-trust-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-card {
+    position: static;
+  }
+}
+
+@media (max-width: 860px) {
+  .book-faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .search-cell {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .search-action-cell {
+    grid-column: 1 / -1;
+  }
+
+  .search-action-cell .btn {
+    width: 100%;
+  }
+
+  .cal-two-months {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .book-trust-strip,
+  .book-grid,
+  .search-bar,
+  .amenities-grid,
+  .rules-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-cell {
+    border-right: 0;
+  }
+}
