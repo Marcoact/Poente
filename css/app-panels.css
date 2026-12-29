@@ -60,7 +60,7 @@
 }
 
 .auth-card {
-  width: min(440px, 100%);
+  width: min(490px, 100%);
   background: var(--bg-white);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);

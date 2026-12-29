@@ -2272,3 +2272,254 @@
 .is-hidden {
   display: none !important;
 }
+
+/* --------------------------------------------------------------------------
+   EU Legal Checkboxes, Legal Center & ePrivacy Cookie Banner
+   -------------------------------------------------------------------------- */
+.eu-consent-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+  padding: 0.9rem 1rem;
+  background: var(--bg-sand);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-top: 0.25rem;
+}
+
+.eu-consent-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.79rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.eu-consent-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  margin-top: 0.16rem;
+  accent-color: var(--ocean-deep);
+  cursor: pointer;
+}
+
+.eu-consent-item a {
+  color: var(--ocean-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.eu-consent-item strong {
+  color: var(--ocean-deep);
+  font-weight: 600;
+}
+
+.legal-shell {
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.legal-hero {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.6rem, 3.5vw, 2.4rem);
+}
+
+.legal-hero h1 {
+  font-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.3rem);
+  margin: 0.2rem 0 0.65rem;
+}
+
+.legal-hero p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin: 0 0 1.25rem;
+}
+
+.legal-jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.legal-jump-nav a {
+  padding: 0.42rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-sand);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ocean-deep);
+}
+
+.legal-jump-nav a:hover {
+  border-color: var(--ocean-deep);
+  background: var(--bg-white);
+}
+
+.legal-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.legal-card h2 {
+  font-size: 1.4rem;
+  margin: 0.7rem 0 0.65rem;
+}
+
+.legal-card h3 {
+  font-size: 1.05rem;
+  margin: 1.25rem 0 0.45rem;
+}
+
+.legal-card p {
+  font-size: 0.9rem;
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+.legal-card a:not(.btn) {
+  color: var(--ocean-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.legal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0.5rem 0 0.85rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+
+.legal-list li {
+  font-size: 0.88rem;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.footer-link-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-link-btn:hover {
+  color: var(--bg-white);
+}
+
+/* ePrivacy Cookie Banner (Zero Dark Patterns: Equal button sizing/contrast) */
+.eu-cookie-banner {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1150;
+  max-width: 980px;
+  margin: 0 auto;
+  background: var(--bg-white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 1rem 1.25rem;
+}
+
+.eu-cookie-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.eu-cookie-copy {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.eu-cookie-title {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--ocean-deep);
+  margin-bottom: 0.2rem;
+}
+
+.eu-cookie-text {
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+  margin: 0;
+  line-height: 1.48;
+}
+
+.eu-cookie-link {
+  color: var(--ocean-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.eu-cookie-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.eu-cookie-accept {
+  border-color: var(--ocean-deep);
+}
+
+.cookie-pref-row {
+  padding: 0.9rem 1rem;
+  background: var(--bg-sand);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.75rem;
+}
+
+.cookie-pref-row p {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin: 0.35rem 0 0;
+  line-height: 1.48;
+}
+
+.cookie-pref-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  color: var(--ocean-deep);
+  cursor: pointer;
+}
+
+.cookie-pref-head input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ocean-deep);
+}
+
+.eu-cookie-modal-btns {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}

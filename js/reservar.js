@@ -47,6 +47,7 @@
       switchOwners: 'Gerir a Minha Casa',
       switchOwnersShort: 'Proprietários',
       switchGuests: 'Reservar Estadia',
+      accountLink: 'Conta',
       lookupBtn: 'A Minha Reserva',
       bt1t: 'Melhor Preço Direto',
       bt1s: 'Sem comissões extra de plataformas',
@@ -127,6 +128,16 @@
       errDates: 'Selecione check-in e check-out válidos (mínimo 2 noites).',
       errConflict: 'Este intervalo inclui datas já ocupadas. Escolha outras datas.',
       errPast: 'A data de check-in não pode ser no passado.',
+      errConsent: 'Confirme que tem 18+ anos e aceite os Termos e a Política de Privacidade (RGPD).',
+      lblAge: 'Confirmo que tenho 18 ou mais anos e capacidade contratual. *',
+      lblPriv: 'Aceito os Termos de Reserva (Art. 17.º DL 24/2014; cancelamento gratuito até 14 dias) e a Política de Privacidade (RGPD). *',
+      lblLegalLink: 'Ver Termos & RGPD',
+      lblMkt: 'Opcional: Aceito receber ofertas e novidades da Poente (revogável a qualquer momento).',
+      bfCreateAcc: 'Criar Conta',
+      bfPrivLink: 'Privacidade (RGPD)',
+      bfTermsLink: 'Termos & RAL',
+      bfCookiesBtn: 'Gerir Cookies',
+      bfLreLink: 'Livro de Reclamações ↗',
       rcpTitle: 'Reserva Registada',
       rcpBadge: 'Datas Bloqueadas',
       copied: 'Código copiado!',
@@ -139,6 +150,7 @@
       switchOwners: 'Manage My Villa',
       switchOwnersShort: 'Owners',
       switchGuests: 'Book a Stay',
+      accountLink: 'Account',
       lookupBtn: 'My Booking',
       bt1t: 'Best Direct Rate',
       bt1s: 'Zero extra booking platform fees',
@@ -219,6 +231,16 @@
       errDates: 'Please choose valid check-in and check-out dates (min 2 nights).',
       errConflict: 'This range includes unavailable dates. Please choose open dates.',
       errPast: 'Check-in date cannot be in the past.',
+      errConsent: 'Please confirm you are 18+ and accept the Booking Terms & GDPR Privacy Policy.',
+      lblAge: 'I confirm I am 18 or older with full legal capacity to contract. *',
+      lblPriv: 'I accept the Booking Terms (EU Directive 2011/83/EU Art. 16(l); free cancellation up to 14 days) and GDPR Privacy Policy. *',
+      lblLegalLink: 'Read Terms & GDPR',
+      lblMkt: 'Optional: I agree to receive news and offers from Poente (revocable anytime).',
+      bfCreateAcc: 'Create Account',
+      bfPrivLink: 'Privacy (GDPR)',
+      bfTermsLink: 'Terms & ADR',
+      bfCookiesBtn: 'Cookie Settings',
+      bfLreLink: 'Complaints Book ↗',
       rcpTitle: 'Booking Registered',
       rcpBadge: 'Dates Locked',
       copied: 'Code copied!',
@@ -716,16 +738,34 @@
     var email = qs('#b-email').value.trim();
     var phone = qs('#b-phone').value.trim();
     var reqs = qs('#b-requests').value.trim();
+    var ageChk = qs('#b-age');
+    var privChk = qs('#b-privacy');
+    var mktChk = qs('#b-marketing');
+
+    if ((ageChk && !ageChk.checked) || (privChk && !privChk.checked)) {
+      showCheckoutError(c().errConsent);
+      return;
+    }
 
     var code = generateBookingCode();
     var submitBtn = qs('#b-submit');
     submitBtn.disabled = true;
     submitBtn.textContent = c().sending;
 
+    var customHeaders = { 'x-booking-code': code, 'x-booking-email': email };
+    if (SB) {
+      try {
+        var sessRes = await SB.auth.getSession();
+        if (sessRes.data && sessRes.data.session && sessRes.data.session.access_token) {
+          customHeaders.Authorization = 'Bearer ' + sessRes.data.session.access_token;
+        }
+      } catch (err) { /* ignore */ }
+    }
+
     // Header-scoped client allows reading back ONLY this newly created booking receipt
     var scopedClient = window.supabase.createClient(SB_URL, SB_KEY, {
       auth: { persistSession: false, autoRefreshToken: false },
-      global: { headers: { 'x-booking-code': code, 'x-booking-email': email } }
+      global: { headers: customHeaders }
     });
 
     var ins = await scopedClient
@@ -740,6 +780,10 @@
         check_out: outIso,
         guests_count: state.booking.guests,
         special_requests: reqs || null,
+        terms_version: '2026.1',
+        privacy_accepted: true,
+        age_confirmed: true,
+        marketing_opt_in: Boolean(mktChk && mktChk.checked),
         status: 'pending',
         payment_status: 'unpaid'
       }])
@@ -864,7 +908,17 @@
     setText('#bk-switch-owners', t.switchOwners);
     setText('#bk-switch-owners-short', t.switchOwnersShort);
     setText('#bk-switch-guests', t.switchGuests);
+    setText('#bk-account-link', t.accountLink);
     setText('#open-lookup-btn', t.lookupBtn);
+    setText('#lbl-b-age', t.lblAge);
+    setText('#lbl-b-priv', t.lblPriv);
+    setText('#lbl-b-legal-link', t.lblLegalLink);
+    setText('#lbl-b-mkt', t.lblMkt);
+    setText('#bf-create-acc', t.bfCreateAcc);
+    setText('#bf-priv-link', t.bfPrivLink);
+    setText('#bf-terms-link', t.bfTermsLink);
+    setText('#bf-cookies-btn', t.bfCookiesBtn);
+    setText('#bf-lre-link', t.bfLreLink);
     setText('#bk-eyebrow', t.eyebrow);
     setText('#bk-title', t.title);
     setText('#bk-sub', t.sub);

@@ -9,14 +9,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css?v=20261229d">
-  <link rel="stylesheet" href="css/styles.css?v=20261229d">
-  <link rel="stylesheet" href="css/responsive.css?v=20261229d">
-  <link rel="stylesheet" href="css/app-panels.css?v=20261229d">
-  <link rel="stylesheet" href="css/booking.css?v=20261229d">
+  <link rel="stylesheet" href="css/tokens.css?v=20261229e">
+  <link rel="stylesheet" href="css/styles.css?v=20261229e">
+  <link rel="stylesheet" href="css/responsive.css?v=20261229e">
+  <link rel="stylesheet" href="css/app-panels.css?v=20261229e">
+  <link rel="stylesheet" href="css/booking.css?v=20261229e">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script defer src="js/supabase-config.js?v=20261229d"></script>
-  <script defer src="js/reservar.js?v=20261229d"></script>
+  <script defer src="js/supabase-config.js?v=20261229e"></script>
+  <script defer src="js/cookie-consent.js?v=20261229e"></script>
+  <script defer src="js/reservar.js?v=20261229e"></script>
 </head>
 <body class="booking-body">
   <header class="panel-header">
@@ -40,6 +41,7 @@
           <button type="button" class="lang-btn" data-blang="en" aria-pressed="false">EN</button>
         </div>
         <button type="button" id="open-lookup-btn" class="btn btn-secondary btn-sm">A Minha Reserva</button>
+        <a href="portal.html" class="btn btn-ghost btn-sm" id="bk-account-link">Conta</a>
         <span class="header-divider" aria-hidden="true"></span>
         <a href="index.html" class="btn-owner-top">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -370,6 +372,21 @@
               <textarea id="b-requests" rows="2" maxlength="1500" placeholder="Hora de chegada, berço, aulas de surf..."></textarea>
             </div>
 
+            <div class="eu-consent-stack">
+              <label class="eu-consent-item" for="b-age">
+                <input id="b-age" type="checkbox" required>
+                <span id="lbl-b-age">Confirmo que tenho 18 ou mais anos e capacidade contratual. *</span>
+              </label>
+              <label class="eu-consent-item" for="b-privacy">
+                <input id="b-privacy" type="checkbox" required>
+                <span><span id="lbl-b-priv">Aceito os Termos de Reserva (Art. 17.º DL 24/2014; cancelamento gratuito até 14 dias) e a Política de Privacidade (RGPD). *</span> <a href="legal.html" target="_blank" rel="noopener noreferrer" id="lbl-b-legal-link">Ver Termos &amp; RGPD</a></span>
+              </label>
+              <label class="eu-consent-item" for="b-marketing">
+                <input id="b-marketing" type="checkbox">
+                <span id="lbl-b-mkt">Opcional: Aceito receber ofertas e novidades da Poente (revogável a qualquer momento).</span>
+              </label>
+            </div>
+
             <button type="submit" id="b-submit" class="btn btn-sun btn-lg btn-block">Confirmar Reserva Direta</button>
             <p class="checkout-note" id="lbl-b-note">As datas ficam bloqueadas de imediato. Sem cobrança automática — a equipa Poente envia confirmação e dados de pagamento.</p>
           </form>
@@ -426,10 +443,13 @@
 
   <footer class="book-footer">
     <div class="container book-footer-inner">
-      <span>© 2026 Poente · Costa de Almada</span>
+      <span>© 2026 Poente · Costa de Almada · RGPD UE (eu-west-3)</span>
       <div class="book-footer-links">
-        <a href="https://wa.me/351910000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href="mailto:ola@poente.pt">ola@poente.pt</a>
+        <a href="portal.html?criar=1" id="bf-create-acc">Criar Conta</a>
+        <a href="legal.html#privacidade" id="bf-priv-link">Privacidade (RGPD)</a>
+        <a href="legal.html#termos" id="bf-terms-link">Termos &amp; RAL</a>
+        <button type="button" class="footer-link-btn" data-open-cookies="true" id="bf-cookies-btn">Gerir Cookies</button>
+        <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener noreferrer" id="bf-lre-link">Livro de Reclamações ↗</a>
         <a href="index.html" id="bf-owner-link">Para Proprietários</a>
       </div>
     </div>

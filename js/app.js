@@ -758,6 +758,16 @@
           qs('.field-error', emailWrap).textContent = '';
         }
 
+        var privChk = qs('#f-privacy');
+        var mktChk = qs('#f-marketing');
+        var privErr = qs('#f-privacy-err');
+        if (privChk && !privChk.checked) {
+          if (privErr) privErr.textContent = t('js.errPrivacy');
+          valid = false;
+        } else if (privErr) {
+          privErr.textContent = '';
+        }
+
         if (!valid) return;
 
         // Bot honeypot trap: if hidden field is filled, silently fake success without touching DB
@@ -794,6 +804,9 @@
           al_status: al.value,
           simulator_summary: state.contextNote || null,
           message: msgInput.value.trim() || null,
+          terms_version: '2026.1',
+          privacy_accepted: true,
+          marketing_opt_in: Boolean(mktChk && mktChk.checked),
           status: 'new',
           converted_client_id: null
         };
