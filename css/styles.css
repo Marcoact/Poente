@@ -190,7 +190,88 @@
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.header-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border-strong);
+  flex-shrink: 0;
+}
+
+/* Bespoke Top-Bar Hospitality CTA ("Reservar Estadia") */
+.btn-reserve-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.46rem;
+  padding: 0.56rem 0.98rem;
+  border-radius: var(--radius-md);
+  font-size: 0.79rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.1;
+  color: var(--ocean-deep);
+  background: var(--sun-soft);
+  border: 1px solid rgba(168, 104, 57, 0.42);
+  box-shadow: 0 1px 2px rgba(168, 104, 57, 0.08);
+  white-space: nowrap;
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+
+.btn-reserve-top svg {
+  color: var(--sun-gold-dark);
+  flex-shrink: 0;
+  transition: color var(--t-fast);
+}
+
+.btn-reserve-top:hover {
+  background: var(--sun-gold);
+  border-color: var(--sun-gold);
+  color: var(--bg-white);
+  box-shadow: 0 4px 12px rgba(168, 104, 57, 0.22);
+}
+
+.btn-reserve-top:hover svg {
+  color: var(--bg-white);
+}
+
+.btn-reserve-top:active {
+  transform: translateY(1px);
+}
+
+.reserve-label-short {
+  display: none;
+}
+
+/* Mirror Top-Bar Owner Link on reservar.html */
+.btn-owner-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.54rem 0.9rem;
+  border-radius: var(--radius-md);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ocean-deep);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  white-space: nowrap;
+  transition: background-color var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+
+.btn-owner-top svg {
+  color: var(--sun-gold-dark);
+  flex-shrink: 0;
+}
+
+.btn-owner-top:hover {
+  background: var(--bg-white);
+  border-color: var(--ocean-deep);
 }
 
 .lang-toggle {

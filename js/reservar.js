@@ -45,6 +45,7 @@
     pt: {
       brandSub: 'Coleção de Casas',
       switchOwners: 'Gerir a Minha Casa',
+      switchOwnersShort: 'Proprietários',
       switchGuests: 'Reservar Estadia',
       lookupBtn: 'A Minha Reserva',
       bt1t: 'Melhor Preço Direto',
@@ -136,6 +137,7 @@
     en: {
       brandSub: 'Villa Collection',
       switchOwners: 'Manage My Villa',
+      switchOwnersShort: 'Owners',
       switchGuests: 'Book a Stay',
       lookupBtn: 'My Booking',
       bt1t: 'Best Direct Rate',
@@ -860,6 +862,7 @@
     var t = c();
     setText('#bk-brand-sub', t.brandSub);
     setText('#bk-switch-owners', t.switchOwners);
+    setText('#bk-switch-owners-short', t.switchOwnersShort);
     setText('#bk-switch-guests', t.switchGuests);
     setText('#open-lookup-btn', t.lookupBtn);
     setText('#bk-eyebrow', t.eyebrow);

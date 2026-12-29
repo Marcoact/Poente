@@ -4,16 +4,11 @@
 
 @media (max-width: 1120px) {
   .nav-links {
-    gap: 1rem;
+    gap: 1.05rem;
   }
 
   .nav-links a {
     font-size: 0.84rem;
-  }
-
-  .audience-tab {
-    padding: 0.38rem 0.68rem;
-    font-size: 0.74rem;
   }
 }
 
@@ -57,24 +52,21 @@
   }
 }
 
-@media (max-width: 920px) {
-  .site-header .audience-switch {
-    display: none;
-  }
-}
-
-@media (max-width: 860px) {
-  .panel-header .audience-switch {
-    display: none;
-  }
-
+@media (max-width: 960px) {
   .nav-links,
-  .header-actions .btn-cta {
+  .header-actions .btn-cta,
+  .site-header .header-divider {
     display: none;
   }
 
   .menu-toggle {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 860px) {
+  .panel-header .header-divider {
+    display: none;
   }
 
   .hero-grid,
@@ -127,6 +119,24 @@
 @media (max-width: 560px) {
   :root {
     --header-h: 68px;
+  }
+
+  .reserve-label-full {
+    display: none;
+  }
+
+  .reserve-label-short {
+    display: inline;
+  }
+
+  .btn-reserve-top,
+  .btn-owner-top {
+    padding: 0.5rem 0.72rem;
+    font-size: 0.75rem;
+  }
+
+  .brand-sub {
+    display: none;
   }
 
   .hero-actions {
